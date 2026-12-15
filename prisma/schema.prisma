@@ -1,0 +1,594 @@
+// Модель данных «gaz» — реализует SPEC-DATA-01.
+// Инварианты длины отражены через @db.VarChar; кардинальности M2M
+// («что ищу» ≥1, интересы 1–8, навыки ≤10, links ≤3) и принадлежность
+// направления/кампуса вузу проверяются в слое приложения (см. BACKEND-PLAN §Фаза 4).
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Перечисления ───────────────────────────────────────────────
+
+enum Course {
+  COURSE_1
+  COURSE_2
+  COURSE_3
+  COURSE_4
+  COURSE_5
+  COURSE_6
+  GRADUATE
+}
+
+enum ProfileStatus {
+  ACTIVE
+  HIDDEN
+  BANNED
+}
+
+enum ReactionType {
+  LIKE
+  SKIP
+}
+
+enum ActivityCategory {
+  SPORT
+  STUDY
+  PARTY
+  GAMES_CULTURE
+  OTHER
+}
+
+enum ProjectCategory {
+  STARTUP
+  EDU
+  HACK
+  PET
+  SCI
+  OTHER
+}
+
+enum ProjectStage {
+  IDEA
+  PROTOTYPE
+  MVP
+  LAUNCHED
+}
+
+enum ReportStatus {
+  NEW
+  IN_REVIEW
+  CLOSED
+}
+
+// Беседка (SPEC-VOICE-01). Тип раздела «Активности»: EVENT — обычное событие, VOICE — голосовая комната.
+enum ActivityKind {
+  EVENT
+  VOICE
+}
+
+// Жизненный цикл голосовой комнаты (SR-39): драйвится LiveKit-webhooks + временем.
+enum VoiceLiveStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+}
+
+// Роль участника в беседке (SR-35).
+enum VoiceRole {
+  HOST
+  SPEAKER
+  LISTENER
+}
+
+enum FeedbackStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+// ─── Справочники (7 таблиц) ─────────────────────────────────────
+
+model University {
+  id           Int         @id @default(autoincrement())
+  name         String      @db.VarChar(200)
+  abbreviation String?     @db.VarChar(50)
+  isActive     Boolean     @default(true)
+  directions   Direction[]
+  campuses     Campus[]
+  profiles     Profile[]
+
+  @@map("universities")
+}
+
+model Direction {
+  id           Int        @id @default(autoincrement())
+  name         String     @db.VarChar(200)
+  universityId Int
+  university   University @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  isActive     Boolean    @default(true)
+  profiles     Profile[]
+
+  @@index([universityId])
+  @@map("directions")
+}
+
+model Campus {
+  id           Int        @id @default(autoincrement())
+  name         String     @db.VarChar(200)
+  universityId Int
+  university   University @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  isActive     Boolean    @default(true)
+  profiles     Profile[]
+
+  @@index([universityId])
+  @@map("campuses")
+}
+
+model Interest {
+  id       Int               @id @default(autoincrement())
+  name     String            @db.VarChar(100)
+  isActive Boolean           @default(true)
+  profiles ProfileInterest[]
+
+  @@map("interests")
+}
+
+model Skill {
+  id       Int            @id @default(autoincrement())
+  name     String         @db.VarChar(100)
+  isActive Boolean        @default(true)
+  profiles ProfileSkill[]
+
+  @@map("skills")
+}
+
+model LookingFor {
+  id       Int                 @id @default(autoincrement())
+  name     String              @db.VarChar(100)
+  isActive Boolean             @default(true)
+  profiles ProfileLookingFor[]
+
+  @@map("looking_for")
+}
+
+model CanHelp {
+  id       Int              @id @default(autoincrement())
+  name     String           @db.VarChar(100)
+  isActive Boolean          @default(true)
+  profiles ProfileCanHelp[]
+
+  @@map("can_help")
+}
+
+// ─── Профиль ────────────────────────────────────────────────────
+
+model Profile {
+  id             Int           @id @default(autoincrement())
+  telegramId     BigInt        @unique @map("telegram_id")
+  username       String?       @db.VarChar(64)
+  name           String        @db.VarChar(120)
+  photoUrl       String?       @map("photo_url")
+  universityId   Int
+  university     University    @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  directionId    Int
+  direction      Direction     @relation(fields: [directionId], references: [id], onDelete: Restrict)
+  campusId       Int?
+  campus         Campus?       @relation(fields: [campusId], references: [id], onDelete: Restrict)
+  // course (год обучения) оставлен опциональным для обратной совместимости; продукт
+  // использует educationLevel (уровень: бакалавриат/…/аспирантура) — SPEC разошёлся с UI.
+  course         Course?
+  educationLevel String        @map("education_level") @db.VarChar(40)
+  // Пол. Nullable: существующие профили до ввода поля остаются валидными (null = не указан).
+  gender         String?       @db.VarChar(16)
+  // Возраст. Необязательный (null = не указан).
+  age            Int?
+  // «Работа / статус» из онбординга: свободная подпись + компания (ФТ UI, вне исходного SPEC).
+  jobStatus      String?       @map("job_status") @db.VarChar(40)
+  company        String?       @db.VarChar(120)
+  about          String        @db.VarChar(300)
+  workingOn      String?       @map("working_on") @db.VarChar(120)
+  links          String[]      @default([])
+  status         ProfileStatus @default(ACTIVE)
+  // Реферал: кто пригласил (по start_param при создании). referrals — кого пригласил я.
+  referredById   Int?          @map("referred_by_id")
+  referredBy     Profile?      @relation("Referrals", fields: [referredById], references: [id], onDelete: SetNull)
+  referrals      Profile[]     @relation("Referrals")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  interests    ProfileInterest[]
+  skills       ProfileSkill[]
+  lookingFor   ProfileLookingFor[]
+  canHelp      ProfileCanHelp[]
+  achievements Achievement[]
+
+  reactionsGiven      Reaction[]              @relation("ReactionActor")
+  reactionsReceived   Reaction[]              @relation("ReactionTarget")
+  matchesAsA          Match[]                 @relation("MatchUserA")
+  matchesAsB          Match[]                 @relation("MatchUserB")
+  reportsFiled        Report[]                @relation("ReportReporter")
+  reportsAgainst      Report[]                @relation("ReportTarget")
+  blocksMade          Block[]                 @relation("BlockBlocker")
+  blocksAgainst       Block[]                 @relation("BlockTarget")
+  activities          Activity[]
+  activityJoins       ActivityParticipant[]
+  projects            Project[]
+  projectApplications ProjectApplication[]
+  voiceStates         VoiceParticipantState[]
+
+  @@index([universityId])
+  @@index([directionId])
+  @@index([campusId])
+  @@index([course])
+  @@index([educationLevel])
+  @@index([status])
+  @@index([referredById])
+  @@index([createdAt, id])
+  @@map("profiles")
+}
+
+/// Пользовательские достижения (SPEC-ACH-01): иконка из набора + текст + опис.
+/// Авторский контент, до 10 на профиль (инвариант в слое приложения).
+model Achievement {
+  id          Int      @id @default(autoincrement())
+  profileId   Int      @map("profile_id")
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  icon        String   @db.VarChar(32)
+  title       String   @db.VarChar(60)
+  description String?  @db.VarChar(300)
+  position    Int
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([profileId, position])
+  @@map("achievements")
+}
+
+// ─── Связующие таблицы M2M (профиль ↔ справочники тегов) ─────────
+
+model ProfileInterest {
+  profileId  Int
+  interestId Int
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  interest   Interest @relation(fields: [interestId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, interestId])
+  @@index([interestId])
+  @@map("profile_interests")
+}
+
+model ProfileSkill {
+  profileId Int
+  skillId   Int
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  skill     Skill   @relation(fields: [skillId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, skillId])
+  @@index([skillId])
+  @@map("profile_skills")
+}
+
+model ProfileLookingFor {
+  profileId    Int
+  lookingForId Int
+  profile      Profile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  lookingFor   LookingFor @relation(fields: [lookingForId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, lookingForId])
+  @@index([lookingForId])
+  @@map("profile_looking_for")
+}
+
+model ProfileCanHelp {
+  profileId Int
+  canHelpId Int
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  canHelp   CanHelp @relation(fields: [canHelpId], references: [id], onDelete: Restrict)
+
+  @@id([profileId, canHelpId])
+  @@index([canHelpId])
+  @@map("profile_can_help")
+}
+
+// ─── Реакции, мэтчи, жалобы, блокировки ─────────────────────────
+
+model Reaction {
+  id             Int          @id @default(autoincrement())
+  actorId        Int          @map("actor_id")
+  targetId       Int          @map("target_id")
+  type           ReactionType
+  createdAt      DateTime     @default(now()) @map("created_at")
+  // SR-33: момент, когда получатель (target) впервые увидел входящий LIKE во всплывашке
+  // «новые симпатии». null = ещё не просмотрено. Источник истины для показа всплывашки.
+  seenByTargetAt DateTime?    @map("seen_by_target_at")
+  actor          Profile      @relation("ReactionActor", fields: [actorId], references: [id], onDelete: Cascade)
+  target         Profile      @relation("ReactionTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  // Идемпотентность (ФТ-017): одна реакция на пару (актор, цель)
+  @@unique([actorId, targetId])
+  @@index([targetId])
+  @@map("reactions")
+}
+
+model Match {
+  id        Int      @id @default(autoincrement())
+  // Нормализованная пара: userAId < userBId (инвариант обеспечивает приложение)
+  userAId   Int      @map("user_a_id")
+  userBId   Int      @map("user_b_id")
+  notifiedA Boolean  @default(false) @map("notified_a")
+  notifiedB Boolean  @default(false) @map("notified_b")
+  createdAt DateTime @default(now()) @map("created_at")
+  userA     Profile  @relation("MatchUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     Profile  @relation("MatchUserB", fields: [userBId], references: [id], onDelete: Cascade)
+
+  @@unique([userAId, userBId])
+  @@index([userBId])
+  @@map("matches")
+}
+
+model Report {
+  id         Int          @id @default(autoincrement())
+  reporterId Int          @map("reporter_id")
+  targetId   Int          @map("target_id")
+  reason     String       @db.VarChar(500)
+  status     ReportStatus @default(NEW)
+  resolution String?      @db.VarChar(500)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  reporter   Profile      @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  target     Profile      @relation("ReportTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@index([targetId])
+  @@index([reporterId, targetId, status])
+  @@map("reports")
+}
+
+model Block {
+  id        Int      @id @default(autoincrement())
+  blockerId Int      @map("blocker_id")
+  targetId  Int      @map("target_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  blocker   Profile  @relation("BlockBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  target    Profile  @relation("BlockTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, targetId])
+  @@index([targetId])
+  @@map("blocks")
+}
+
+// Обращение «Сообщить о проблеме». Автор может быть и гостем (без профиля),
+// поэтому связь с профилем не жёсткая (храним telegram-идентичность автора).
+// На каждое обращение шлётся алерт админу в Telegram (см. NotificationsService).
+// Кампусные активности (BR-09, SPEC-ACT-01): планы/встречи с участниками.
+model Activity {
+  id          Int               @id @default(autoincrement())
+  authorId    Int               @map("author_id")
+  author      Profile           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  kind        ActivityKind      @default(EVENT)
+  title       String            @db.VarChar(120)
+  description String?           @db.VarChar(1000)
+  category    ActivityCategory?
+  // Для VOICE место опционально (беседка — онлайн).
+  place       String?           @db.VarChar(160)
+  eventAt     DateTime          @map("event_at")
+  capacity    Int?
+  coverUrl    String?           @map("cover_url")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  // Дельта VOICE (SPEC-VOICE-01 §2): заполняется только для kind=VOICE.
+  speakerCapacity Int?             @map("speaker_capacity")
+  liveStatus      VoiceLiveStatus? @map("live_status")
+  liveCount       Int              @default(0) @map("live_count")
+
+  participants      ActivityParticipant[]
+  voiceParticipants VoiceParticipantState[]
+
+  @@index([eventAt, id])
+  @@index([authorId])
+  @@index([category])
+  @@index([kind, liveStatus])
+  @@map("activities")
+}
+
+// Эфемерное присутствие/роль участника в беседке (SPEC-VOICE-01 §2). Источник истины по факту —
+// LiveKit, но БД нужна для проекций участников и аналитики. Запись голоса не ведётся (152-ФЗ, SR-43).
+model VoiceParticipantState {
+  activityId Int       @map("activity_id")
+  activity   Activity  @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  profileId  Int       @map("profile_id")
+  profile    Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  role       VoiceRole @default(LISTENER)
+  handRaised Boolean   @default(false) @map("hand_raised")
+  joinedAt   DateTime  @default(now()) @map("joined_at")
+  leftAt     DateTime? @map("left_at")
+
+  @@id([activityId, profileId])
+  @@index([profileId])
+  @@index([activityId, leftAt])
+  @@map("voice_participant_states")
+}
+
+model ActivityParticipant {
+  activityId Int      @map("activity_id")
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  profileId  Int      @map("profile_id")
+  profile    Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@id([activityId, profileId])
+  @@index([profileId])
+  @@map("activity_participants")
+}
+
+// Проекты (BR-09 / поиск команды): автор ищет людей по ролям, остальные откликаются.
+model Project {
+  id        Int             @id @default(autoincrement())
+  authorId  Int             @map("author_id")
+  author    Profile         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  title     String          @db.VarChar(120)
+  about     String          @db.VarChar(1000)
+  category  ProjectCategory
+  stage     ProjectStage
+  roles     String[]        @default([])
+  links     String[]        @default([])
+  deadline  DateTime?
+  closed    Boolean         @default(false)
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+
+  applications ProjectApplication[]
+
+  @@index([createdAt, id])
+  @@index([authorId])
+  @@index([category])
+  @@map("projects")
+}
+
+model ProjectApplication {
+  projectId   Int      @map("project_id")
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  applicantId Int      @map("applicant_id")
+  applicant   Profile  @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  message     String?  @db.VarChar(500)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@id([projectId, applicantId])
+  @@index([applicantId])
+  @@map("project_applications")
+}
+
+// Лёгкие события для воронки метрик: то, что не выводится из profiles/reactions/matches
+// (открытие приложения, старт онбординга, клик «Написать»). Одна строка на событие.
+model Event {
+  id              Int      @id @default(autoincrement())
+  telegramId      BigInt   @map("telegram_id")
+  type            String   @db.VarChar(40)
+  // Хэндл/имя из initData — чтобы «гость» (ещё без профиля) не был безликим.
+  username        String?  @db.VarChar(64)
+  name            String?  @db.VarChar(120)
+  // Числовое значение события (для type='time' — секунды в приложении за интервал).
+  value           Int?
+  // Адресат события (для type='chat_click' — с кем открыт чат). Хэндл всегда, когда
+  // известен; targetProfileId — когда переход из карточки/симпатий/мэтча (иначе null).
+  targetUsername  String?  @map("target_username") @db.VarChar(64)
+  targetProfileId Int?     @map("target_profile_id")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([type, createdAt])
+  @@index([telegramId, type])
+  @@index([type, targetProfileId])
+  @@map("events")
+}
+
+// Реестр ВСЕХ, кто зашёл в бота или мини-апку — даже без профиля.
+// Апсерт по telegramId из двух источников: мини-апка (initData) и /start в боте.
+// Позволяет отличать людей и видеть аудиторию до онбординга.
+model Visitor {
+  telegramId   BigInt    @id @map("telegram_id")
+  username     String?   @db.VarChar(64)
+  name         String?   @db.VarChar(120)
+  source       String    @db.VarChar(16) // первый источник: 'app' | 'bot'
+  opens        Int       @default(0)
+  firstSeen    DateTime  @default(now()) @map("first_seen")
+  lastSeen     DateTime  @default(now()) @map("last_seen")
+  // Ручной «дожим» гостей из админки: сколько раз слали и когда последний раз.
+  nudgeCount   Int       @default(0) @map("nudge_count")
+  lastNudgedAt DateTime? @map("last_nudged_at")
+  // true = после кнопки «Проблема» ждём от пользователя текст с описанием.
+  awaitProblem Boolean   @default(false) @map("await_problem")
+
+  @@index([lastSeen])
+  @@map("visitors")
+}
+
+// Телеметрия соединения беседки (SPEC-VOICE-01, мониторинг реконнектов). Пишется с клиента,
+// чтобы в админке видеть причины/частоту переподключений. Не ПДн — только событие/причина/качество.
+model VoiceTelemetry {
+  id         Int      @id @default(autoincrement())
+  activityId Int?     @map("activity_id")
+  profileId  Int?     @map("profile_id")
+  telegramId BigInt   @map("telegram_id")
+  event      String   @db.VarChar(24) // reconnecting | reconnected | disconnected | quality_poor | quality_lost
+  reason     String?  @db.VarChar(48) // DisconnectReason при disconnected
+  quality    String?  @db.VarChar(16)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([event, createdAt])
+  @@map("voice_telemetry")
+}
+
+// Заявка «не нашёл свой вуз» из онбординга (гость может ещё не иметь профиля).
+model UniRequest {
+  id         Int       @id @default(autoincrement())
+  telegramId BigInt    @map("telegram_id")
+  username   String?   @db.VarChar(64)
+  name       String?   @db.VarChar(120)
+  university String    @db.VarChar(160)
+  direction  String?   @db.VarChar(160)
+  done       Boolean   @default(false)
+  doneAt     DateTime? @map("done_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("uni_requests")
+}
+
+// Ответы на кнопки в сообщении-дожиме: почему пользователь не прошёл.
+// kind='problem' — свободный текст проблемы; kind='boring' — одна из причин «не интересно».
+model NudgeFeedback {
+  id         Int       @id @default(autoincrement())
+  telegramId BigInt    @map("telegram_id")
+  username   String?   @db.VarChar(64)
+  name       String?   @db.VarChar(120)
+  kind       String    @db.VarChar(16)
+  reason     String?   @db.VarChar(120)
+  text       String?   @db.VarChar(1000)
+  // Для проблем: отмечено ли админом как решённое (и когда) — с уведомлением пользователю.
+  resolved   Boolean   @default(false)
+  resolvedAt DateTime? @map("resolved_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([kind, createdAt])
+  @@map("nudge_feedback")
+}
+
+// Серверные ошибки (4xx/5xx) для админ-панели: чтобы «отлистать» проблемы
+// пользователей (в т.ч. «ошибка валидации данных») в любой момент.
+// Пишется fire-and-forget из AllExceptionsFilter, не блокирует ответ.
+model ErrorLog {
+  id         Int      @id @default(autoincrement())
+  createdAt  DateTime @default(now()) @map("created_at")
+  status     Int
+  code       String   @db.VarChar(40)
+  method     String   @db.VarChar(10)
+  path       String   @db.VarChar(300)
+  message    String   @db.VarChar(500)
+  fields     String?  @db.VarChar(2000)
+  telegramId BigInt?  @map("telegram_id")
+  username   String?  @db.VarChar(64)
+
+  @@index([createdAt])
+  @@index([status, createdAt])
+  @@map("error_logs")
+}
+
+model Feedback {
+  id                 Int            @id @default(autoincrement())
+  reporterProfileId  Int?           @map("reporter_profile_id")
+  reporterTelegramId BigInt         @map("reporter_telegram_id")
+  reporterName       String?        @map("reporter_name") @db.VarChar(200)
+  reporterUsername   String?        @map("reporter_username") @db.VarChar(64)
+  message            String         @db.VarChar(2000)
+  status             FeedbackStatus @default(NEW)
+  createdAt          DateTime       @default(now()) @map("created_at")
+
+  @@index([status])
+  @@map("feedback")
+}

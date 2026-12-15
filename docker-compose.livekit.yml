@@ -1,0 +1,19 @@
+# LiveKit self-host — overlay для Ф0-спайка (SPEC-VOICE-01). Отдельный файл, чтобы не мешать
+# основному prod-стеку. Запуск: docker compose -f docker-compose.livekit.yml up -d
+# Ключи/секреты — из /opt/gaz/.env (LIVEKIT_API_KEY, LIVEKIT_API_SECRET); НЕ коммитить.
+services:
+  livekit:
+    image: livekit/livekit-server:v1.7
+    # host-сеть — самый надёжный путь для WebRTC UDP на self-host VPS (не нужно маппить
+    # большой UDP-диапазон). LiveKit слушает :7880(ws)/:7881(tcp)/:7882+50000-50100(udp)/:3478,5349(turn).
+    network_mode: host
+    command: --config /etc/livekit.yaml
+    environment:
+      # Формат: "<APIkey>: <secret>". Обе половины — из .env.
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    volumes:
+      - ./docker/livekit/livekit.yaml:/etc/livekit.yaml:ro
+      # TLS для встроенного TURN (tls_port 5349) — сертификаты rtc-поддомена от системного certbot.
+      - /etc/letsencrypt/live/rtc.myzgin.tech:/etc/letsencrypt/live/rtc.myzgin.tech:ro
+      - /etc/letsencrypt/archive/rtc.myzgin.tech:/etc/letsencrypt/archive/rtc.myzgin.tech:ro
+    restart: unless-stopped

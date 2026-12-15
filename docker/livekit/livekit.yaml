@@ -1,0 +1,35 @@
+# LiveKit self-host — конфиг для Ф0-спайка (SPEC-VOICE-01 §5).
+# Ключи и webhook-секрет НЕ хранить здесь — приходят через env (LIVEKIT_KEYS).
+# WSS терминируется системным nginx на rtc.myzgin.tech → этот сервис :7880.
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+
+rtc:
+  # UDP-диапазон для медиа (открыть на firewall VPS). Малые комнаты — узкий диапазон достаточно.
+  udp_port: 7882
+  port_range_start: 50000
+  port_range_end: 50100
+  tcp_port: 7881
+  # На VPS один внешний IP — LiveKit сам определит; при NAT укажи use_external_ip: true.
+  use_external_ip: true
+
+# Встроенный TURN (без отдельного coturn) — TLS-домен тот же поддомен.
+# TLS-сертификаты монтируются из системного certbot (см. VOICE-SPIKE.md).
+turn:
+  enabled: true
+  domain: rtc.myzgin.tech
+  # LiveKit сам терминирует TLS реальным сертификатом (external_tls был неверен — TLS-relay не работал).
+  tls_port: 5349
+  udp_port: 3478
+  cert_file: /etc/letsencrypt/live/rtc.myzgin.tech/fullchain.pem
+  key_file: /etc/letsencrypt/live/rtc.myzgin.tech/privkey.pem
+
+# Ключи: формат "APIkey: secret" передаётся переменной окружения LIVEKIT_KEYS.
+# keys: {}   # ← НЕ вписывать сюда; берётся из env
+
+logging:
+  level: info
+
+# webhook НЕ включаем на Ф0 (LiveKit не подставляет ${} в yaml → крешит). В Ф1 зададим
+# api_key реальным значением ключа и включим синхронизацию состояния комнаты.

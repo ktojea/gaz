@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+.git
+.gitlab
+renar
+studconnect-artifacts
+.claude
+dist
+**/dist
+build
+**/build
+*.log
+.env
+.env.*
+apps/web/design-reference

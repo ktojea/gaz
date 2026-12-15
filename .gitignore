@@ -1,0 +1,33 @@
+# зависимости и сборка
+node_modules/
+dist/
+*.tsbuildinfo
+
+# секреты (в репозитории только шаблон .env.example)
+.env
+.env.*
+!.env.example
+gaz-leads/.env
+
+# локальные данные и бэкапы
+backups/
+*.sql
+*.sql.gz
+*.dump
+
+# сторонние проекты и исследовательские материалы вне продукта
+renar/
+reference/
+
+# рабочие материалы сдачи ДЗ (отправляются отдельно)
+homework/
+homeworks/
+
+# служебное
+.claude/
+.DS_Store
+*.log
+
+# задания и материалы сдачи ДЗ
+ДЗ*.pdf
+ДЗ*.md

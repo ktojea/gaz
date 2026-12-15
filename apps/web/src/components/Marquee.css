@@ -1,0 +1,41 @@
+/* Непрерывный бесшовный цикл мета-строки. Включается только когда контент шире контейнера
+   (класс is-overflow навешивается из Marquee.tsx). На паузе при взаимодействии — is-paused.
+   Трек состоит из двух одинаковых сегментов; translateX 0…-50% зацикливает их бесшовно. */
+@keyframes marquee-loop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee-seg {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Разрыв между повторами включаем только при цикле, чтобы влезающая строка
+   не имела лишнего хвоста, а бегущая — не слипалась («…3 курс   ВШЭ …»). */
+.marquee.is-overflow .marquee-seg {
+  padding-right: 2.6em;
+}
+
+.marquee.is-overflow .marquee-track {
+  animation: marquee-loop var(--marquee-duration, 9s) linear infinite;
+}
+
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}

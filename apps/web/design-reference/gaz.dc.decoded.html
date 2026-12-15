@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@600;700;800&amp;family=Rubik:wght@500;600;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eceae4;font-family:'Golos Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#101014}
+a{color:oklch(.5 .19 265);text-decoration:none}
+a:hover{color:oklch(.4 .19 265)}
+::-webkit-scrollbar{width:0;height:0}
+*{scrollbar-width:none}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}65%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes up{0%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-4px);opacity:1}100%{transform:translateY(4px);opacity:.35}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+.dv-turn{padding:44px 48px 36px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#101014;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 'Golos Text',sans-serif;color:#101014}
+.dv-opts{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(16,16,20,.08);color:#101014;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.55)}
+.dv-opt:target .dv-oid{background:oklch(.86 .2 130);color:#101014}
+.dv-next{margin:26px 0 0;font:12px/1.6 'Golos Text',sans-serif;color:rgba(16,16,20,.5)}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t4">
+<div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">Карточки для режима «Список» — четыре плотности, новые иконки и Golos Text</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="4a">
+<div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>Строки-сделки: пара в одну линию, без рамок</div>
+<div class="dv-card" style="width:390px;border-radius:30px;box-shadow:0 18px 44px rgba(16,16,20,.15),0 0 0 1px rgba(16,16,20,.08);padding:20px 18px;background:#fff">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px"><span style="font:700 13px 'Golos Text',sans-serif">24 профиля</span><span style="font:500 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">6 с совпадениями</span></div>
+<div style="display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:42px;height:42px;flex:none;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 15px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">А</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px"><span style="font:700 16px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Аня</span><span style="padding:2px 6px;border-radius:6px;background:oklch(.86 .2 130);font:700 10px 'Golos Text',sans-serif">2</span><span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ВШЭ · Дизайн · 3</span></div>
+<div style="margin-top:5px;display:flex;align-items:center;gap:6px;font:500 12.5px 'Golos Text',sans-serif;overflow:hidden"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">команду</span><span style="color:rgba(16,16,20,.25)">·</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">дизайн</span></div>
+</div>
+<button style="width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:42px;height:42px;flex:none;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 15px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px"><span style="font:700 16px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Тимур</span><span style="padding:2px 6px;border-radius:6px;background:oklch(.86 .2 130);font:700 10px 'Golos Text',sans-serif">2</span><span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">МФТИ · Прикл. матем. · 4</span></div>
+<div style="margin-top:5px;display:flex;align-items:center;gap:6px;font:500 12.5px 'Golos Text',sans-serif;overflow:hidden"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">хакатон-тиму</span><span style="color:rgba(16,16,20,.25)">·</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">код</span></div>
+</div>
+<button style="width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:42px;height:42px;flex:none;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 15px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Л</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px"><span style="font:700 16px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Лиза</span><span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ВШЭ · Медиаком · 2</span></div>
+<div style="margin-top:5px;display:flex;align-items:center;gap:6px;font:500 12.5px 'Golos Text',sans-serif;overflow:hidden"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">стажировку</span><span style="color:rgba(16,16,20,.25)">·</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">тексты</span></div>
+</div>
+<button style="width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:42px;height:42px;flex:none;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 15px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">К</div>
+<div style="flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:7px"><span style="font:700 16px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Кай</span><span style="padding:2px 6px;border-radius:6px;background:oklch(.86 .2 130);font:700 10px 'Golos Text',sans-serif">1</span><span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ИТМО · ПМИ · 2</span></div>
+<div style="margin-top:5px;display:flex;align-items:center;gap:6px;font:500 12.5px 'Golos Text',sans-serif;overflow:hidden"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">сооснователя</span><span style="color:rgba(16,16,20,.25)">·</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">фидбек</span></div>
+</div>
+<button style="width:38px;height:38px;flex:none;border:0;border-radius:12px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="4b">
+<div class="dv-olabel"><a class="dv-oid" href="#4b">4b</a>Карточки: пара двумя строками с иконками</div>
+<div class="dv-card" style="width:390px;border-radius:30px;box-shadow:0 18px 44px rgba(16,16,20,.15),0 0 0 1px rgba(16,16,20,.08);padding:20px 18px;background:#f6f5f1;display:flex;flex-direction:column;gap:10px">
+<div style="padding:15px;background:#fff;border-radius:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:48px;height:48px;flex:none;border-radius:16px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 17px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div style="flex:1;min-width:0"><div style="font:700 19px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Тимур</div><div style="margin-top:3px;font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">МФТИ · Прикладная математика · 4 курс</div></div>
+<span style="padding:4px 8px;border-radius:8px;background:oklch(.86 .2 130);font:700 10.5px 'Golos Text',sans-serif;white-space:nowrap">2 совп.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;gap:9px;align-items:center;font:500 13px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="font-weight:700;font-size:11.5px;width:44px;flex:none">Ищет</span><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">хакатон-тиму</span></div>
+<div style="display:flex;gap:9px;align-items:center;font:500 13px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="font-weight:700;font-size:11.5px;width:44px;flex:none">Может</span><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">войти в команду</span></div>
+</div>
+<button style="height:44px;border:0;border-radius:14px;background:#101014;color:#fff;font:700 13.5px 'Golos Text',sans-serif">Написать в Telegram</button>
+</div>
+<div style="padding:15px;background:#fff;border-radius:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:48px;height:48px;flex:none;border-radius:16px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 17px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Л</div>
+<div style="flex:1;min-width:0"><div style="font:700 19px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Лиза</div><div style="margin-top:3px;font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · Медиакоммуникации · 2 курс</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<div style="display:flex;gap:9px;align-items:center;font:500 13px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="font-weight:700;font-size:11.5px;width:44px;flex:none">Ищет</span><span style="color:rgba(16,16,20,.55);white-space:nowrap">стажировку</span></div>
+<div style="display:flex;gap:9px;align-items:center;font:500 13px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="font-weight:700;font-size:11.5px;width:44px;flex:none">Может</span><span style="color:rgba(16,16,20,.55);white-space:nowrap">дать фидбек</span></div>
+</div>
+<button style="height:44px;border:0;border-radius:14px;background:#101014;color:#fff;font:700 13.5px 'Golos Text',sans-serif">Написать в Telegram</button>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="4c">
+<div class="dv-olabel"><a class="dv-oid" href="#4c">4c</a>Максимальная плотность: имя, курс, счётчик совпадений</div>
+<div class="dv-card" style="width:390px;border-radius:30px;box-shadow:0 18px 44px rgba(16,16,20,.15),0 0 0 1px rgba(16,16,20,.08);padding:20px 18px;background:#fff;padding:14px 16px">
+<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(16,16,20,.08)">
+<div style="width:36px;height:36px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 13px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">А</div>
+<div style="flex:1;min-width:0"><div style="font:700 15px/1.15 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Аня</div><div style="margin-top:2px;font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ВШЭ · Дизайн · 3 курс</div></div>
+<span style="width:24px;height:24px;flex:none;border-radius:50%;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11.5px 'Golos Text',sans-serif">2</span>
+<button style="width:34px;height:34px;flex:none;border:0;border-radius:11px;background:rgba(16,16,20,.06);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(16,16,20,.08)">
+<div style="width:36px;height:36px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 13px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div style="flex:1;min-width:0"><div style="font:700 15px/1.15 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Тимур</div><div style="margin-top:2px;font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">МФТИ · Прикл. матем. · 4 курс</div></div>
+<span style="width:24px;height:24px;flex:none;border-radius:50%;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11.5px 'Golos Text',sans-serif">2</span>
+<button style="width:34px;height:34px;flex:none;border:0;border-radius:11px;background:rgba(16,16,20,.06);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(16,16,20,.08)">
+<div style="width:36px;height:36px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 13px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Л</div>
+<div style="flex:1;min-width:0"><div style="font:700 15px/1.15 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Лиза</div><div style="margin-top:2px;font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ВШЭ · Медиаком · 2 курс</div></div>
+
+<button style="width:34px;height:34px;flex:none;border:0;border-radius:11px;background:rgba(16,16,20,.06);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(16,16,20,.08)">
+<div style="width:36px;height:36px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 13px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">М</div>
+<div style="flex:1;min-width:0"><div style="font:700 15px/1.15 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Марк</div><div style="margin-top:2px;font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ИТМО · Прогр. инженерия · 5 курс</div></div>
+
+<button style="width:34px;height:34px;flex:none;border:0;border-radius:11px;background:rgba(16,16,20,.06);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(16,16,20,.08)">
+<div style="width:36px;height:36px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 13px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Д</div>
+<div style="flex:1;min-width:0"><div style="font:700 15px/1.15 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Даша</div><div style="margin-top:2px;font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">МГУ · Экономика · 1 курс</div></div>
+<span style="width:24px;height:24px;flex:none;border-radius:50%;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11.5px 'Golos Text',sans-serif">1</span>
+<button style="width:34px;height:34px;flex:none;border:0;border-radius:11px;background:rgba(16,16,20,.06);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(16,16,20,.08)">
+<div style="width:36px;height:36px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 13px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">А</div>
+<div style="flex:1;min-width:0"><div style="font:700 15px/1.15 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Артём</div><div style="margin-top:2px;font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Баумана · Робототехника · 3 курс</div></div>
+<span style="width:24px;height:24px;flex:none;border-radius:50%;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11.5px 'Golos Text',sans-serif">1</span>
+<button style="width:34px;height:34px;flex:none;border:0;border-radius:11px;background:rgba(16,16,20,.06);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="margin-top:12px;font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Лаймовый круг — сколько совпадений в паре «ищу ↔ могу»</div>
+</div>
+</div>
+
+<div class="dv-opt" id="4d">
+<div class="dv-olabel"><a class="dv-oid" href="#4d">4d</a>Две зоны: слева кто, справа что предлагает</div>
+<div class="dv-card" style="width:390px;border-radius:30px;box-shadow:0 18px 44px rgba(16,16,20,.15),0 0 0 1px rgba(16,16,20,.08);padding:20px 18px;background:#fff;display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;border:1px solid rgba(16,16,20,.1);border-radius:18px;overflow:hidden">
+<div style="width:132px;flex:none;padding:14px 12px;background:#f6f5f1;display:flex;flex-direction:column;gap:9px">
+<div style="width:40px;height:40px;flex:none;border-radius:13px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">А</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Аня</div><div style="margin-top:3px;font:500 10.5px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · Дизайн · 3 курс</div></div>
+</div>
+<div style="flex:1;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">команду в проект</span></div>
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">дать фидбек</span></div>
+</div>
+<div style="display:flex;gap:7px">
+<button style="flex:1;height:38px;border:0;border-radius:12px;background:#101014;color:#fff;font:700 12px 'Golos Text',sans-serif;white-space:nowrap">В Telegram</button>
+<button style="width:38px;height:38px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:12px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+</div>
+<div style="display:flex;border:1px solid rgba(16,16,20,.1);border-radius:18px;overflow:hidden">
+<div style="width:132px;flex:none;padding:14px 12px;background:#f6f5f1;display:flex;flex-direction:column;gap:9px">
+<div style="width:40px;height:40px;flex:none;border-radius:13px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Тимур</div><div style="margin-top:3px;font:500 10.5px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">МФТИ · Прикл. матем. · 4 курс</div></div>
+</div>
+<div style="flex:1;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">хакатон-тиму</span></div>
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130);white-space:nowrap">войти в команду</span></div>
+</div>
+<div style="display:flex;gap:7px">
+<button style="flex:1;height:38px;border:0;border-radius:12px;background:#101014;color:#fff;font:700 12px 'Golos Text',sans-serif;white-space:nowrap">В Telegram</button>
+<button style="width:38px;height:38px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:12px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+</div>
+<div style="display:flex;border:1px solid rgba(16,16,20,.1);border-radius:18px;overflow:hidden">
+<div style="width:132px;flex:none;padding:14px 12px;background:#f6f5f1;display:flex;flex-direction:column;gap:9px">
+<div style="width:40px;height:40px;flex:none;border-radius:13px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">М</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Марк</div><div style="margin-top:3px;font:500 10.5px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ИТМО · Прогр. инженерия · 5 курс</div></div>
+</div>
+<div style="flex:1;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">команду в проект</span></div>
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg><span style="color:rgba(16,16,20,.55);white-space:nowrap">собрать хакатон-тиму</span></div>
+</div>
+<div style="display:flex;gap:7px">
+<button style="flex:1;height:38px;border:0;border-radius:12px;background:#101014;color:#fff;font:700 12px 'Golos Text',sans-serif;white-space:nowrap">В Telegram</button>
+<button style="width:38px;height:38px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:12px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Дальше: «поставь <a class="dv-oid" href="#4b">4b</a> в список прототипа» · «<a class="dv-oid" href="#4a">4a</a>, но с кнопкой лайка» · «<a class="dv-oid" href="#4c">4c</a> с тегами интересов»</p>
+</section>
+
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Квадратные лого — пять подходов, шрифты и палитра из прототипа</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="3a">
+<div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Лайм + чёрный вордмарк</div>
+<div class="dv-card" style="width:180px;height:180px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(16,16,20,.14),0 0 0 1px rgba(16,16,20,.08);background:oklch(.86 .2 130);display:grid;place-items:center">
+
+<div style="font: 800 62px/1 'Wix Madefor Display',sans-serif; letter-spacing: -.07em; color: #101014; width: 103px; height: 79px">gaz</div></div>
+</div>
+
+<div class="dv-opt" id="3b">
+<div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>Инверсия с лаймовой линией</div>
+<div class="dv-card" style="width:180px;height:180px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(16,16,20,.14),0 0 0 1px rgba(16,16,20,.08);background:#101014;display:flex;flex-direction:column;justify-content:flex-end;padding:18px">
+<div style="font:800 58px/0.9 'Wix Madefor Display',sans-serif;letter-spacing:-.07em;color:#fff">gaz</div>
+<div style="margin-top:10px;height:8px;border-radius:4px;background:oklch(.86 .2 130)"></div>
+</div>
+</div>
+
+<div class="dv-opt" id="3c">
+<div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>Монограмма «g», обрезка краем</div>
+<div class="dv-card" style="width:180px;height:180px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(16,16,20,.14),0 0 0 1px rgba(16,16,20,.08);background:#f6f5f1">
+<div style="position:absolute;left:-14px;top:-46px;font:800 240px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.08em;color:#101014">g</div>
+<div style="position:absolute;right:14px;top:14px;font:600 10px 'Golos Text',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(16,16,20,.45)">gaz</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3d">
+<div class="dv-olabel"><a class="dv-oid" href="#3d">3d</a>Разрез: чёрный верх, лаймовый низ</div>
+<div class="dv-card" style="width:180px;height:180px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(16,16,20,.14),0 0 0 1px rgba(16,16,20,.08);background:#101014">
+<div style="position:absolute;left:0;top:90px;right:0;bottom:0;background:oklch(.86 .2 130)"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:90px;overflow:hidden">
+<div style="position:absolute;left:16px;top:56px;font:800 62px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.07em;color:#fff">gaz</div>
+</div>
+<div style="position:absolute;left:0;top:90px;right:0;height:90px;overflow:hidden">
+<div style="position:absolute;left:16px;top:-34px;font:800 62px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.07em;color:#101014">gaz</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="3e">
+<div class="dv-olabel"><a class="dv-oid" href="#3e">3e</a>Сетка 2×2, акцентная клетка</div>
+<div class="dv-card" style="width:180px;height:180px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(16,16,20,.14),0 0 0 1px rgba(16,16,20,.08);background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:rgba(16,16,20,.12)">
+<div style="background:#fff;display:grid;place-items:center;font:800 44px/1 Unbounded,sans-serif;letter-spacing:-.08em;color:#101014">g</div>
+<div style="background:#fff;display:grid;place-items:center;font:800 44px/1 Unbounded,sans-serif;letter-spacing:-.08em;color:#101014">a</div>
+<div style="background:#fff;display:grid;place-items:center;font:800 44px/1 Unbounded,sans-serif;letter-spacing:-.08em;color:#101014">z</div>
+<div style="background:oklch(.86 .2 130);display:grid;place-items:center;font:700 10px 'Golos Text',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#101014">вуз</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Дальше: «возьми <a class="dv-oid" href="#3b">3b</a> в шапку прототипа» · «<a class="dv-oid" href="#3d">3d</a> в других цветах» · «сделай иконку 3c без подписи»</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Разгруженные карточки и профили — статичные макеты, чтобы выбрать перед вклейкой в <a class="dv-oid" href="#1a">1a</a></span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Карточка: наверху только пара, остальное свёрнуто в одну строку</div>
+<div class="dv-card" style="width:390px;height:620px;background:#fff;border-radius:32px;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);padding:26px 22px 22px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:13px;align-items:center">
+<div style="width:52px;height:52px;flex:none;border-radius:17px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 19px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div style="min-width:0">
+<div style="font:800 30px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">Тимур</div>
+<div style="margin-top:5px;font:500 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">МФТИ · Прикладная математика · 4 курс</div>
+</div>
+</div>
+
+<div style="padding:16px;border-radius:20px;background:oklch(.94 .11 130)">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(16,16,20,.5)">Вы сходитесь в двух вещах</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;gap:9px;align-items:baseline"><span style="font:600 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.5);width:52px;flex:none">он тебе</span><span style="font:700 15px/1.25 'Golos Text',sans-serif">войти в команду</span></div>
+<div style="height:1px;background:rgba(16,16,20,.12)"></div>
+<div style="display:flex;gap:9px;align-items:baseline"><span style="font:600 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.5);width:52px;flex:none">ты ему</span><span style="font:700 15px/1.25 'Golos Text',sans-serif">собрать хакатон-тиму</span></div>
+</div>
+</div>
+
+<div style="font:400 15px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.85);text-wrap:pretty">Пишу пайплайны на Python, второй год в лаборатории. Ищу тех, кто доводит проект до демо, а не до слайдов.</div>
+
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)"><span style="width:6px;height:6px;border-radius:50%;background:oklch(.86 .2 130);flex:none"></span>Сейчас: классификатор для лабы</div>
+
+<div style="padding-top:16px;border-top:1px solid rgba(16,16,20,.09);font:400 12.5px/1.6 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Ещё ищет сооснователя · может быть ментором · ML, робототехника, шахматы · Python, SQL · <span style="color:#101014;font-weight:600">показать всё</span></div>
+
+<div style="margin-top:auto;display:flex;gap:9px">
+<button style="flex:1;height:56px;border:0;border-radius:18px;background:#101014;color:#fff;font:700 15.5px 'Golos Text',sans-serif;white-space:nowrap">Написать в Telegram</button>
+<button style="width:56px;height:56px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:18px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+<button style="width:56px;height:56px;flex:none;border:0;border-radius:18px;background:oklch(.86 .2 130);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Карточка: без плашек — только волосяные линии и воздух</div>
+<div class="dv-card" style="width:390px;height:620px;background:#fff;border-radius:32px;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);padding:30px 24px 22px;display:flex;flex-direction:column">
+<div style="font:800 34px/0.98 'Wix Madefor Display',sans-serif;letter-spacing:-.05em">Тимур</div>
+<div style="margin-top:8px;font:500 13px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">МФТИ · Прикладная математика · 4 курс</div>
+<div style="margin-top:20px;font:400 15.5px/1.55 'Golos Text',sans-serif;text-wrap:pretty">Пишу пайплайны на Python, второй год в лаборатории. Ищу тех, кто доводит проект до демо, а не до слайдов.</div>
+
+<div style="margin-top:24px;display:flex;flex-direction:column">
+<div style="display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:66px;flex:none;font:600 9.5px/1.5 'Golos Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(16,16,20,.4)">Ищет</div>
+<div style="font:500 14px/1.5 'Golos Text',sans-serif"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130)">хакатон-тиму</span>, сооснователя</div>
+</div>
+<div style="display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:66px;flex:none;font:600 9.5px/1.5 'Golos Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(16,16,20,.4)">Может</div>
+<div style="font:500 14px/1.5 'Golos Text',sans-serif"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130)">войти в команду</span>, быть ментором</div>
+</div>
+<div style="display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:66px;flex:none;font:600 9.5px/1.5 'Golos Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(16,16,20,.4)">Темы</div>
+<div style="font:500 14px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.7)">ML, робототехника, шахматы · Python, SQL</div>
+</div>
+<div style="display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(16,16,20,.1);border-bottom:1px solid rgba(16,16,20,.1)">
+<div style="width:66px;flex:none;font:600 9.5px/1.5 'Golos Text',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(16,16,20,.4)">Сейчас</div>
+<div style="font:500 14px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.7)">классификатор для лабы · github.com/timur</div>
+</div>
+</div>
+
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<button style="width:100%;height:56px;border:0;border-radius:18px;background:#101014;color:#fff;font:700 15.5px 'Golos Text',sans-serif">Написать в Telegram</button>
+<div style="display:flex;justify-content:space-between;align-items:center;font:600 13px 'Golos Text',sans-serif">
+<span style="color:rgba(16,16,20,.45)">Пропустить</span>
+<span style="display:flex;align-items:center;gap:7px">Лайк<span style="width:26px;height:26px;border-radius:50%;background:oklch(.86 .2 130);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></span></span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Профиль: «как меня видят» + короткий список действий</div>
+<div class="dv-card" style="width:390px;height:620px;background:#f6f5f1;border-radius:32px;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);padding:24px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<div style="font:800 26px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">Мой профиль</div>
+<span style="padding:5px 9px;border-radius:8px;background:oklch(.86 .2 130);font:700 10px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase">В каталоге</span>
+</div>
+<div style="padding:18px;background:#fff;border-radius:22px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:48px;height:48px;flex:none;border-radius:16px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 18px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">К</div>
+<div><div style="font:700 21px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.04em">Кирилл</div><div style="margin-top:4px;font:500 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · ПМИ · 3 курс</div></div>
+</div>
+<div style="display:flex;gap:10px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09);border-bottom:1px solid rgba(16,16,20,.09)">
+<div style="flex:1"><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Ищу</div><div style="margin-top:6px;font:600 13px/1.4 'Golos Text',sans-serif">команду в проект, хакатон-тиму, фидбек</div></div>
+<div style="width:1px;background:rgba(16,16,20,.09)"></div>
+<div style="flex:1"><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Могу</div><div style="margin-top:6px;font:600 13px/1.4 'Golos Text',sans-serif">войти в команду, учиться вместе, фидбек</div></div>
+</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.7);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">Третий курс ПМИ. Пишу на Python и React, второй год в студенческом хакатон-движе. Ищу команду, где не надо объяснять, зачем коммитить каждый день.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:20px;padding:6px">
+<div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;font:600 14.5px 'Golos Text',sans-serif">Редактировать профиль<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span></div>
+<div style="height:1px;background:rgba(16,16,20,.07);margin:0 14px"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;font:600 14.5px 'Golos Text',sans-serif">Скрыть из каталога<span style="width:42px;height:24px;border-radius:12px;background:rgba(16,16,20,.12);position:relative;display:inline-block"><span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,16,20,.25)"></span></span></div>
+<div style="height:1px;background:rgba(16,16,20,.07);margin:0 14px"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;font:600 14.5px 'Golos Text',sans-serif;color:oklch(.55 .2 25)">Удалить профиль<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span></div>
+</div>
+<div style="margin-top:auto;font:400 11.5px/1.6 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Скрытый профиль исчезает из каталога, но данные остаются. Удаление вернёт в онбординг.</div>
+</div>
+</div>
+
+<div class="dv-opt" id="2d">
+<div class="dv-olabel"><a class="dv-oid" href="#2d">2d</a>Профиль: поля списком, редактирование на месте</div>
+<div class="dv-card" style="width:390px;height:620px;background:#fff;border-radius:32px;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);padding:28px 22px 22px;display:flex;flex-direction:column;gap:6px">
+<div style="font:800 28px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">Кирилл</div>
+<div style="margin-top:4px;font:500 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">аватар и имя — из Telegram</div>
+<div style="margin-top:14px;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Вуз · направление</div><div style="margin-top:6px;font:500 14.5px 'Golos Text',sans-serif">ВШЭ · ПМИ · Покровка</div></div>
+<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Курс</div><div style="margin-top:6px;font:500 14.5px 'Golos Text',sans-serif">3 курс</div></div>
+<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Что ищу</div><div style="margin-top:6px;font:500 14.5px/1.4 'Golos Text',sans-serif">3 тега</div></div>
+<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Чем могу помочь</div><div style="margin-top:6px;font:500 14.5px/1.4 'Golos Text',sans-serif">3 тега</div></div>
+<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(16,16,20,.09);border-bottom:1px solid rgba(16,16,20,.09)">
+<div><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">Интересы и навыки</div><div style="margin-top:6px;font:500 14.5px/1.4 'Golos Text',sans-serif">ML, стартапы, музыка · +2</div></div>
+<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</div>
+</div>
+<div style="margin-top:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4)">О себе</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.4)">168 / 300</div></div>
+<div style="padding:13px 15px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14px/1.45 'Golos Text',sans-serif;color:rgba(16,16,20,.85)">Третий курс ПМИ. Пишу на Python и React, второй год в хакатон-движе.</div>
+</div>
+<div style="margin-top:auto;display:flex;gap:9px">
+<button style="flex:1;height:52px;border:0;border-radius:16px;background:#101014;color:#fff;font:700 15px 'Golos Text',sans-serif">Сохранить</button>
+<button style="height:52px;padding:0 16px;border:1px solid rgba(16,16,20,.12);border-radius:16px;background:#fff;font:600 14px 'Golos Text',sans-serif;white-space:nowrap">Скрыть</button>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Дальше: «вклей <a class="dv-oid" href="#2a">2a</a> в прототип» · «профиль как <a class="dv-oid" href="#2d">2d</a>, но плашки из <a class="dv-oid" href="#2c">2c</a>» · «ещё тише, чем <a class="dv-oid" href="#2b">2b</a>»</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">gaz — рабочий прототип + варианты (светлая тема, лента как в шортсах, на «ты»)</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Прототип целиком: онбординг 1g, карточка 2b + кнопки 2a, профиль 2c — кликается: онбординг, лента, список с фильтрами, карточка, мэтч, профиль</div>
+<div style="display:flex;gap:22px;align-items:flex-start">
+
+<div style="width:216px;flex:none;padding:18px 16px;background:#fff;border:1px solid rgba(16,16,20,.09);border-radius:18px">
+<div style="font:800 30px/0.9 'Wix Madefor Display',sans-serif;letter-spacing:-.04em">gaz</div>
+<div style="margin-top:6px;font:400 11px/1.4 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Telegram Mini App<br>студенты · парная модель</div>
+<div style="height:1px;background:rgba(16,16,20,.09);margin:14px 0"></div>
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);margin-bottom:8px">Экраны</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+<span style="display:contents">
+<sc-if value="{{ n.on }}"><button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:#101014;color:#fff;font:600 12px 'Golos Text',sans-serif"><span style="width:5px;height:5px;border-radius:50%;background:oklch(.86 .2 130);flex:none"></span>{{ n.label }}</button></sc-if>
+<sc-if value="{{ n.off }}"><button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:rgba(16,16,20,.62);font:500 12px 'Golos Text',sans-serif" style-hover="background:rgba(16,16,20,.05);color:#101014"><span style="width:5px;height:5px;border-radius:50%;background:rgba(16,16,20,.16);flex:none"></span>{{ n.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+<div style="height:1px;background:rgba(16,16,20,.09);margin:14px 0"></div>
+<div style="font:400 10.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Лайкни Тимура, Дашу или Кая — прилетит взаимно. У Марка нет прямой ссылки в Telegram.</div>
+</div>
+
+<div class="dv-card" style="width:390px;height:844px;position:relative;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 26px 70px rgba(16,16,20,.2),0 0 0 1px rgba(16,16,20,.1);display:flex;flex-direction:column">
+
+<sc-if value="{{ notOnb }}">
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:600 13.5px 'Golos Text',sans-serif;letter-spacing:-.01em">
+<span>9:41</span>
+<div style="display:flex;align-items:flex-end;gap:6px">
+<div style="display:flex;align-items:flex-end;gap:2px"><span style="width:3px;height:5px;background:#101014;border-radius:1px"></span><span style="width:3px;height:7px;background:#101014;border-radius:1px"></span><span style="width:3px;height:9px;background:#101014;border-radius:1px"></span><span style="width:3px;height:11px;background:rgba(16,16,20,.25);border-radius:1px"></span></div>
+<span style="width:22px;height:11px;border:1.5px solid rgba(16,16,20,.4);border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;inset:1.5px;width:12px;background:#101014;border-radius:1.5px"></span></span>
+</div>
+</div>
+<div style="height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;border-bottom:1px solid rgba(16,16,20,.07)">
+<div style="display:flex;align-items:center;gap:10px;min-width:0">
+<sc-if value="{{ showBack }}"><button onClick="{{ back }}" style="width:30px;height:30px;flex:none;border:0;background:rgba(16,16,20,.06);border-radius:9px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button></sc-if>
+<div style="font:800 21px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">gaz</div>
+<div style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ headerNote }}</div>
+</div>
+<div style="display:flex;gap:6px;flex:none">
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(16,16,20,.06)"><svg viewBox="0 0 24 24" width="16" height="16" fill="rgba(16,16,20,.5)" stroke="none" style="display:block;flex:none"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></span>
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(16,16,20,.06)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isOnb }}">
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#101014;color:#fff;font:600 13.5px 'Golos Text',sans-serif;letter-spacing:-.01em">
+<span>9:41</span>
+<div style="display:flex;align-items:flex-end;gap:6px">
+<div style="display:flex;align-items:flex-end;gap:2px"><span style="width:3px;height:5px;background:#fff;border-radius:1px"></span><span style="width:3px;height:7px;background:#fff;border-radius:1px"></span><span style="width:3px;height:9px;background:#fff;border-radius:1px"></span><span style="width:3px;height:11px;background:rgba(255,255,255,.3);border-radius:1px"></span></div>
+<span style="width:22px;height:11px;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;inset:1.5px;width:12px;background:#fff;border-radius:1.5px"></span></span>
+</div>
+</div>
+<div style="height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;background:#101014;color:#fff">
+<div style="display:flex;align-items:center;gap:10px;min-width:0">
+<sc-if value="{{ showBack }}"><button onClick="{{ back }}" style="width:30px;height:30px;flex:none;border:0;background:rgba(255,255,255,.12);border-radius:9px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button></sc-if>
+<div style="font:800 21px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">gaz</div>
+</div>
+<div style="display:flex;gap:6px;flex:none">
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" width="16" height="16" fill="rgba(255,255,255,.6)" stroke="none" style="display:block;flex:none"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></span>
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(255,255,255,.6)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></span>
+</div>
+</div>
+</sc-if>
+
+<div style="flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:0">
+
+<sc-if value="{{ isOnb }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;background:#101014;color:#fff">
+<div style="flex:none;display:flex;gap:4px;padding:16px 22px 6px">
+<sc-for list="{{ segs }}" as="s" hint-placeholder-count="9">
+<span style="display:contents">
+<sc-if value="{{ s.on }}"><span style="flex:1;height:3px;border-radius:2px;background:oklch(.86 .2 130)"></span></sc-if>
+<sc-if value="{{ s.off }}"><span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></span></sc-if>
+</span>
+</sc-for>
+</div>
+<div style="flex:1;overflow-y:auto;padding:16px 22px 8px;min-height:0">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)">{{ onbKicker }}</div>
+<div style="margin-top:12px;font:800 38px/0.98 'Wix Madefor Display',sans-serif;letter-spacing:-.05em;text-wrap:pretty">{{ onbTitle }}</div>
+<sc-if value="{{ onbSub }}"><div style="margin-top:12px;font:400 14px/1.45 'Golos Text',sans-serif;color:rgba(255,255,255,.5);text-wrap:pretty">{{ onbSub }}</div></sc-if>
+
+<sc-if value="{{ isS0 }}">
+<div style="margin-top:26px;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ welcomeBullets }}" as="b" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:flex-start;padding:14px;background:rgba(255,255,255,.06);border-radius:16px">
+<div style="width:26px;height:26px;flex:none;border-radius:8px;background:oklch(.86 .2 130);color:#101014;display:grid;place-items:center;font:700 12px 'Wix Madefor Display',sans-serif">{{ b.n }}</div>
+<div><div style="font:600 14px/1.25 'Golos Text',sans-serif">{{ b.t }}</div><div style="margin-top:3px;font:400 12.5px/1.4 'Golos Text',sans-serif;color:rgba(255,255,255,.5)">{{ b.d }}</div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasSearch }}">
+<div style="margin-top:20px">
+<input value="{{ dictQuery }}" onChange="{{ setDictQuery }}" placeholder="Поиск по списку" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:46px;font:400 15px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</div>
+</sc-if>
+
+<sc-if value="{{ hasRows }}">
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<span style="display:contents">
+<sc-if value="{{ r.on }}"><button onClick="{{ r.pick }}" style="min-height:50px;padding:13px 18px;border:0;border-radius:16px;background:oklch(.86 .2 130);color:#101014;font:700 15px 'Golos Text',sans-serif;flex:none">{{ r.label }}</button></sc-if>
+<sc-if value="{{ r.off }}"><button onClick="{{ r.pick }}" style="min-height:50px;padding:13px 18px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:transparent;color:#fff;font:500 15px 'Golos Text',sans-serif;flex:none" style-hover="border-color:#fff">{{ r.label }}</button></sc-if>
+</span>
+</sc-for>
+<sc-if value="{{ rowsEmpty }}"><div style="padding:16px 2px;font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(255,255,255,.45)">Ничего не нашлось. Свой вариант вписать нельзя — списки закрытые, но админы их пополняют.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS4 }}">
+<div style="margin-top:22px;display:flex;gap:14px;align-items:center;padding:16px;background:rgba(255,255,255,.06);border-radius:18px">
+<div style="width:64px;height:64px;flex:none;border-radius:20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 3px,rgba(255,255,255,.05) 3px 7px);display:grid;place-items:center;font:700 22px 'Wix Madefor Display',sans-serif;color:rgba(255,255,255,.5)">К</div>
+<div style="font:400 12px/1.45 'Golos Text',sans-serif;color:rgba(255,255,255,.5)">Аватар подтянулся из Telegram.<br>Загружать фото тут не нужно.</div>
+</div>
+<div style="margin-top:16px">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;margin-bottom:8px">Имя</div>
+<input value="{{ me.name }}" onChange="{{ setName }}" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:52px;font:500 16px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</div>
+</sc-if>
+
+<sc-if value="{{ hasChips }}">
+<div style="margin-top:22px;display:flex;flex-direction:column;gap:22px">
+<sc-for list="{{ chipGroups }}" as="g" hint-placeholder-count="2">
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">{{ g.title }}</div>
+<div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">{{ g.hint }}</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="7">
+<span style="display:contents">
+<sc-if value="{{ c.on }}"><button onClick="{{ c.toggle }}" style="min-height:42px;padding:11px 15px;border:0;border-radius:14px;background:oklch(.86 .2 130);color:#101014;font:700 14px 'Golos Text',sans-serif;flex:none">{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.off }}"><button onClick="{{ c.toggle }}" style="min-height:42px;padding:11px 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:transparent;color:rgba(255,255,255,.8);font:500 14px 'Golos Text',sans-serif;flex:none" style-hover="border-color:#fff;color:#fff">{{ c.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS7 }}">
+<div style="margin-top:20px;display:flex;flex-direction:column;gap:16px">
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">О себе</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">{{ aboutCount }}</div></div>
+<textarea value="{{ me.about }}" onChange="{{ setAbout }}" placeholder="Пара строк по-человечески: чем горишь, что делаешь, зачем ты здесь" style="width:100%;height:112px;padding:13px 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font:400 14.5px/1.45 'Golos Text',sans-serif;resize:none;outline:none" style-focus="border-color:oklch(.86 .2 130)"></textarea>
+</div>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">Над чем работаю</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">опц. · {{ workCount }}</div></div>
+<input value="{{ me.working }}" onChange="{{ setWorking }}" placeholder="Например: пилю бота для расписания" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:48px;font:400 14.5px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</div>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">Ссылки</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">опц. · до 3</div></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ linkFields }}" as="l" hint-placeholder-count="1">
+<input value="{{ l.value }}" onChange="{{ l.set }}" placeholder="{{ l.ph }}" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:46px;font:400 14px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</sc-for>
+<sc-if value="{{ canAddLink }}"><button onClick="{{ addLink }}" style="align-self:flex-start;min-height:40px;padding:10px 14px;border:1px dashed rgba(255,255,255,.25);border-radius:13px;background:transparent;font:500 13px 'Golos Text',sans-serif;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 5.5v13M5.5 12h13"></path></svg>ещё ссылка</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS8 }}">
+<div style="margin-top:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<div style="width:96px;height:96px;border-radius:32px;background:oklch(.86 .2 130);color:#101014;display:grid;place-items:center;font:700 40px 'Wix Madefor Display',sans-serif;animation:pop .45s ease-out both"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12.5l5.5 5.5L20 6.5"></path></svg></div>
+<div style="font:400 14px/1.5 'Golos Text',sans-serif;color:rgba(255,255,255,.55);max-width:280px">Каталог открыт целиком — никаких лимитов и очередей. Можно листать всех прямо сейчас.</div>
+<div style="width:100%;padding:16px;background:rgba(255,255,255,.06);border-radius:18px;text-align:left">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;margin-bottom:8px">Твоя пара</div>
+<div style="font:500 13.5px/1.5 'Golos Text',sans-serif">Ищу: <span style="font-weight:700;color:oklch(.86 .2 130)">{{ meSeekLine }}</span></div>
+<div style="font:500 13.5px/1.5 'Golos Text',sans-serif">Могу: <span style="font-weight:700;color:oklch(.86 .2 130)">{{ meOfferLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="flex:none;padding:14px 22px 20px;display:flex;gap:10px;align-items:center;background:#101014">
+<sc-if value="{{ canGoBack }}"><button onClick="{{ back }}" style="height:54px;padding:0 20px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:17px;background:transparent;font:600 15px 'Golos Text',sans-serif;color:#fff;white-space:nowrap" style-hover="border-color:#fff">Назад</button></sc-if>
+<sc-if value="{{ canNext }}"><button onClick="{{ next }}" style="flex:1;height:54px;border:0;border-radius:17px;background:oklch(.86 .2 130);color:#101014;font:700 16px 'Golos Text',sans-serif;letter-spacing:-.01em;white-space:nowrap" style-hover="background:oklch(.8 .2 130)">{{ nextLabel }}</button></sc-if>
+<sc-if value="{{ cantNext }}"><button style="flex:1;height:54px;border:0;border-radius:17px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.4);font:700 16px 'Golos Text',sans-serif;cursor:not-allowed;white-space:nowrap">{{ blockedLabel }}</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCat }}">
+<div style="flex:none;padding:12px 20px 10px;display:flex;gap:8px;align-items:center">
+<div style="display:flex;padding:3px;background:rgba(16,16,20,.06);border-radius:13px;flex:1">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<span style="display:contents">
+<sc-if value="{{ m.on }}"><button onClick="{{ m.go }}" style="flex:1;height:38px;border:0;border-radius:10px;background:#fff;color:#101014;font:600 13.5px 'Golos Text',sans-serif;box-shadow:0 1px 3px rgba(16,16,20,.12)">{{ m.label }}</button></sc-if>
+<sc-if value="{{ m.off }}"><button onClick="{{ m.go }}" style="flex:1;height:38px;border:0;border-radius:10px;background:transparent;color:rgba(16,16,20,.5);font:500 13.5px 'Golos Text',sans-serif">{{ m.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+<sc-if value="{{ isList }}">
+<button onClick="{{ openFilters }}" style="height:44px;padding:0 14px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:13px;background:#fff;font:600 13.5px 'Golos Text',sans-serif;display:flex;align-items:center;gap:7px" style-hover="border-color:#101014">Фильтры<sc-if value="{{ hasFilters }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:7px;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11px 'Golos Text',sans-serif">{{ filterCount }}</span></sc-if></button>
+</sc-if>
+</div>
+
+<sc-if value="{{ isFeed }}">
+<div style="flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;min-height:0">
+<sc-for list="{{ feed }}" as="p" hint-placeholder-count="2">
+<div style="height:100%;overflow:hidden;scroll-snap-align:start;padding:8px 22px 18px;display:flex;flex-direction:column;position:relative">
+<div style="display:flex;gap:14px;align-items:center">
+<div style="width:56px;height:56px;flex:none;border-radius:18px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 20px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">{{ p.initial }}</div>
+<div style="min-width:0;overflow:hidden">
+<div style="font:800 30px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div>
+<div style="margin-top:6px;font:500 12.5px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.meta }} · {{ p.courseLabel }}</div>
+</div>
+</div>
+<sc-if value="{{ p.hasMatch }}">
+<div style="margin-top:14px;display:flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 11px;border-radius:11px;background:oklch(.94 .11 130)">
+<span style="font:700 10.5px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:none">{{ p.matchLabel }}</span>
+<span style="font:500 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.matchPair }}</span>
+</div>
+</sc-if>
+<div style="margin-top:18px;font:400 15.5px/1.55 'Golos Text',sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ p.about }}</div>
+<div style="margin-top:20px">
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Ищет</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><sc-for list="{{ p.seekHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130);white-space:nowrap">{{ t }}</span></sc-for>
+<sc-for list="{{ p.seekCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55);white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Может</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><sc-for list="{{ p.offerHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130);white-space:nowrap">{{ t }}</span></sc-for>
+<sc-for list="{{ p.offerCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55);white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 4.5L7.5 19.5M16.5 4.5l-2 15M4.5 9.5h15M3.5 14.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Темы</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ p.topicsLine }}</span></div>
+</div>
+</div>
+<sc-if value="{{ p.hasNow }}">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1);border-bottom:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Сейчас</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ p.nowLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+<button onClick="{{ p.open }}" style="margin-top:12px;align-self:flex-start;display:flex;align-items:center;gap:5px;border:0;background:transparent;padding:4px 0;font:700 13.5px 'Golos Text',sans-serif;color:#101014" style-hover="opacity:.6">Читать дальше<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></button>
+<div style="flex:1"></div>
+<div style="display:flex;gap:9px;align-items:center">
+<sc-if value="{{ p.hasTg }}"><button onClick="{{ p.write }}" style="flex:1;height:56px;border:0;border-radius:18px;background:#101014;color:#fff;font:700 15.5px 'Golos Text',sans-serif;white-space:nowrap" style-hover="background:#000">Написать в Telegram</button></sc-if>
+<sc-if value="{{ p.noTg }}"><button onClick="{{ p.like }}" style="flex:1;height:56px;border:1px solid rgba(16,16,20,.14);border-radius:18px;background:#f6f5f1;color:#101014;font:600 13.5px/1.25 'Golos Text',sans-serif;padding:0 14px">Прямой ссылки нет — лайкни, ответит сам</button></sc-if>
+<button onClick="{{ p.skip }}" style="width:56px;height:56px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:18px;background:#fff;display:grid;place-items:center" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+<sc-if value="{{ p.hasTg }}"><button onClick="{{ p.like }}" style="width:56px;height:56px;flex:none;border:0;border-radius:18px;background:oklch(.86 .2 130);display:grid;place-items:center" style-hover="background:oklch(.8 .2 130)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{ p.isFirst }}">
+<div style="position:absolute;right:22px;bottom:88px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none">
+<span style="animation:up 1.6s ease-in-out infinite;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(16,16,20,.35)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 14.5L12 8l6.5 6.5"></path></svg></span>
+<span style="font:600 9.5px 'Golos Text',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(16,16,20,.3)">листай</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ feedEmpty }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:0 40px">
+<div style="width:76px;height:76px;border-radius:26px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.09) 0 3px,rgba(16,16,20,.03) 3px 7px)"></div>
+<div style="font:700 22px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Ты пролистал всех</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Новые появятся сами. Или загляни в список — там видно всех, включая пропущенных.</div>
+<button onClick="{{ resetSkipped }}" style="min-height:46px;padding:0 18px;border:1px solid rgba(16,16,20,.14);border-radius:14px;background:#fff;font:600 14px 'Golos Text',sans-serif">Вернуть пропущенных</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}">
+<div style="flex:none;padding:0 20px 10px">
+<input value="{{ q }}" onChange="{{ setQ }}" placeholder="Имя или слово из «о себе»" style="width:100%;height:46px;padding:0 14px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14.5px 'Golos Text',sans-serif;outline:none" style-focus="border-color:#101014">
+</div>
+<div style="flex:1;overflow-y:auto;padding:0 20px 16px;min-height:0;display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ list }}" as="p" hint-placeholder-count="5">
+<div style="display:flex;flex:none;border:1px solid rgba(16,16,20,.1);border-radius:18px;overflow:hidden;background:#fff" style-hover="border-color:rgba(16,16,20,.28)">
+<button onClick="{{ p.open }}" style="width:130px;flex:none;padding:14px 12px;background:#f6f5f1;border:0;text-align:left;display:flex;flex-direction:column;gap:9px;cursor:pointer" style-hover="background:rgba(16,16,20,.09)">
+<div style="width:40px;height:40px;flex:none;border-radius:13px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.12) 0 3px,rgba(16,16,20,.04) 3px 7px);display:grid;place-items:center;font:700 15px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">{{ p.initial }}</div>
+<div style="min-width:0">
+<div style="display:flex;align-items:center;gap:6px">
+<span style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">{{ p.name }}</span>
+<sc-if value="{{ p.hasMatch }}"><span style="min-width:18px;height:18px;padding:0 5px;flex:none;border-radius:6px;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 10.5px 'Golos Text',sans-serif">{{ p.matchCount }}</span></sc-if>
+</div>
+<div style="margin-top:4px;font:500 11px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">{{ p.uniCourse }}</div>
+</div>
+</button>
+<div style="flex:1;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif;min-width:0"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg>
+<sc-for list="{{ p.seekTopHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130)">{{ t }}</span></sc-for>
+<sc-for list="{{ p.seekTopCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55)">{{ t }}</span></sc-for>
+</div>
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif;min-width:0"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg>
+<sc-for list="{{ p.offerTopHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130)">{{ t }}</span></sc-for>
+<sc-for list="{{ p.offerTopCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55)">{{ t }}</span></sc-for>
+</div>
+</div>
+<div style="display:flex;gap:7px">
+<sc-if value="{{ p.hasTg }}"><button onClick="{{ p.write }}" style="flex:1;height:38px;border:0;border-radius:12px;background:#101014;color:#fff;font:700 12px 'Golos Text',sans-serif;white-space:nowrap" style-hover="background:#000">В Telegram</button></sc-if>
+<sc-if value="{{ p.noTg }}"><button onClick="{{ p.open }}" style="flex:1;height:38px;border:1px solid rgba(16,16,20,.14);border-radius:12px;background:#f6f5f1;font:600 11.5px 'Golos Text',sans-serif;white-space:nowrap">Контакт скрыт</button></sc-if>
+<button onClick="{{ p.open }}" style="width:38px;height:38px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:12px;background:#fff;display:grid;place-items:center" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ listEmpty }}">
+<div style="margin-top:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:0 26px">
+<div style="font:700 21px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Под такой фильтр никого</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Сними пару условий — скорее всего, мешает курс или кампус.</div>
+<button onClick="{{ resetFilters }}" style="min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#101014;color:#fff;font:600 14px 'Golos Text',sans-serif">Сбросить фильтры</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isProf }}">
+<div style="flex:1;overflow-y:auto;padding:18px 20px 22px;min-height:0;background:#f6f5f1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+<div style="font:800 26px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">Мой профиль</div>
+<sc-if value="{{ notHidden }}"><span style="padding:5px 9px;border-radius:8px;background:oklch(.86 .2 130);font:700 10px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">В каталоге</span></sc-if>
+<sc-if value="{{ hidden }}"><span style="padding:5px 9px;border-radius:8px;background:rgba(16,16,20,.1);color:rgba(16,16,20,.6);font:700 10px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">Скрыт</span></sc-if>
+</div>
+
+<div style="padding:18px;background:#fff;border-radius:22px;display:flex;flex-direction:column">
+<div style="display:flex;gap:13px;align-items:center">
+<div style="width:52px;height:52px;flex:none;border-radius:17px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 19px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">{{ meCard.initial }}</div>
+<div style="min-width:0">
+<div style="font:800 24px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">{{ meCard.name }}</div>
+<div style="margin-top:5px;font:500 12px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ meCard.meta }} · {{ meCard.courseLabel }}</div>
+</div>
+</div>
+<div style="margin-top:16px;font:400 14px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.85);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ meCard.about }}</div>
+<div style="margin-top:16px;display:flex;flex-direction:column">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Ищу</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><sc-for list="{{ meCard.seek }}" as="t" hint-placeholder-count="2"><span style="white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Могу</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><sc-for list="{{ meCard.offer }}" as="t" hint-placeholder-count="2"><span style="white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 4.5L7.5 19.5M16.5 4.5l-2 15M4.5 9.5h15M3.5 14.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Темы</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ meCard.topicsLine }}</span></div>
+</div>
+</div>
+<sc-if value="{{ meCard.hasNow }}">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Сейчас</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ meCard.nowLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="background:#fff;border-radius:20px;padding:6px;display:flex;flex-direction:column">
+<button onClick="{{ goEdit }}" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 14px;border:0;background:transparent;border-radius:15px;font:600 14.5px 'Golos Text',sans-serif;text-align:left" style-hover="background:rgba(16,16,20,.04)">Редактировать профиль<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span></button>
+<div style="height:1px;background:rgba(16,16,20,.07);margin:0 14px"></div>
+<button onClick="{{ toggleHidden }}" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 14px;border:0;background:transparent;border-radius:15px;font:600 14.5px 'Golos Text',sans-serif;text-align:left" style-hover="background:rgba(16,16,20,.04)">Скрыть из каталога
+<sc-if value="{{ hidden }}"><span style="width:42px;height:24px;border-radius:12px;background:oklch(.86 .2 130);position:relative;display:inline-block;flex:none"><span style="position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,16,20,.25)"></span></span></sc-if>
+<sc-if value="{{ notHidden }}"><span style="width:42px;height:24px;border-radius:12px;background:rgba(16,16,20,.12);position:relative;display:inline-block;flex:none"><span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,16,20,.25)"></span></span></sc-if>
+</button>
+<div style="height:1px;background:rgba(16,16,20,.07);margin:0 14px"></div>
+<button onClick="{{ deleteProfile }}" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 14px;border:0;background:transparent;border-radius:15px;font:600 14.5px 'Golos Text',sans-serif;color:oklch(.55 .2 25);text-align:left" style-hover="background:rgba(16,16,20,.04)">Удалить профиль<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span></button>
+</div>
+
+<div style="font:400 11.5px/1.6 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Скрытый профиль исчезает из каталога, но данные остаются. Удаление вернёт в онбординг.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEdit }}">
+<div style="flex:1;overflow-y:auto;padding:16px 20px 8px;min-height:0">
+<div style="font:700 24px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Профиль</div>
+<div style="margin-top:6px;font:400 13px/1.45 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Вуз, направление, курс и теги — только выбором из списка. Свободный текст — имя, «о себе», «над чем работаю» и ссылки.</div>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ editRows }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.go }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:58px;padding:12px 15px;border:1px solid rgba(16,16,20,.1);border-radius:16px;background:#fff" style-hover="border-color:#101014">
+<span style="min-width:0"><span style="display:block;font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);white-space:nowrap">{{ r.label }}</span><span style="display:block;margin-top:5px;font:500 14px/1.3 'Golos Text',sans-serif">{{ r.value }}</span></span>
+<span style="flex:none;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</button>
+</sc-for>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);white-space:nowrap">О себе</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.4);white-space:nowrap">{{ aboutCount }}</div></div>
+<textarea value="{{ me.about }}" onChange="{{ setAbout }}" style="width:100%;height:104px;padding:13px 15px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14.5px/1.45 'Golos Text',sans-serif;resize:none;outline:none" style-focus="border-color:#101014"></textarea>
+</div>
+<div>
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);margin-bottom:8px">Над чем работаю</div>
+<input value="{{ me.working }}" onChange="{{ setWorking }}" style="width:100%;height:48px;padding:0 15px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14.5px 'Golos Text',sans-serif;outline:none" style-focus="border-color:#101014">
+</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 20px 18px;border-top:1px solid rgba(16,16,20,.07);display:flex;gap:10px">
+<button onClick="{{ goProfile }}" style="flex:1;height:52px;border:0;border-radius:16px;background:#101014;color:#fff;font:700 16px 'Golos Text',sans-serif">Сохранить</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showCard }}">
+<div style="{{ overlayStyle }}">
+<div style="flex:none;padding:12px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(16,16,20,.07)">
+<button onClick="{{ closeCard }}" style="height:40px;padding:0 14px 0 10px;border:1px solid rgba(16,16,20,.12);border-radius:13px;background:#fff;font:600 13.5px 'Golos Text',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg>Назад</button>
+<button onClick="{{ toggleMenu }}" style="width:40px;height:40px;border:1px solid rgba(16,16,20,.12);border-radius:13px;background:#fff;display:grid;place-items:center" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="16" height="16" fill="rgba(16,16,20,.5)" stroke="none" style="display:block;flex:none"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+</div>
+<sc-if value="{{ menuOpen }}">
+<div style="position:absolute;right:20px;top:60px;z-index:5;width:210px;padding:6px;background:#fff;border:1px solid rgba(16,16,20,.12);border-radius:16px;box-shadow:0 14px 40px rgba(16,16,20,.16);display:flex;flex-direction:column;gap:2px;animation:fu .16s ease-out both">
+<button onClick="{{ report }}" style="text-align:left;min-height:42px;padding:10px 12px;border:0;border-radius:11px;background:transparent;font:500 14px 'Golos Text',sans-serif" style-hover="background:rgba(16,16,20,.05)">Пожаловаться</button>
+<button onClick="{{ block }}" style="text-align:left;min-height:42px;padding:10px 12px;border:0;border-radius:11px;background:transparent;font:500 14px 'Golos Text',sans-serif;color:oklch(.55 .2 25)" style-hover="background:rgba(16,16,20,.05)">Заблокировать</button>
+</div>
+</sc-if>
+<div style="flex:1;overflow-y:auto;padding:20px 22px 10px;min-height:0;display:flex;flex-direction:column">
+<div style="display:flex;gap:14px;align-items:center">
+<div style="width:56px;height:56px;flex:none;border-radius:18px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 20px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">{{ card.initial }}</div>
+<div style="min-width:0;overflow:hidden">
+<div style="font:800 30px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.05em">{{ card.name }}</div>
+<div style="margin-top:6px;font:500 12.5px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">{{ card.meta }} · {{ card.courseLabel }}</div>
+</div>
+</div>
+<sc-if value="{{ card.hasMatch }}">
+<div style="margin-top:14px;display:flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 11px;border-radius:11px;background:oklch(.94 .11 130)">
+<span style="font:700 10.5px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:none">{{ card.matchLabel }}</span>
+<span style="font:500 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ card.matchPair }}</span>
+</div>
+</sc-if>
+<div style="margin-top:18px;font:400 15.5px/1.55 'Golos Text',sans-serif;text-wrap:pretty">{{ card.about }}</div>
+<div style="margin-top:20px">
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Ищет</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><sc-for list="{{ card.seekHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130);white-space:nowrap">{{ t }}</span></sc-for>
+<sc-for list="{{ card.seekCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55);white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Может</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><sc-for list="{{ card.offerHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130);white-space:nowrap">{{ t }}</span></sc-for>
+<sc-for list="{{ card.offerCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55);white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 4.5L7.5 19.5M16.5 4.5l-2 15M4.5 9.5h15M3.5 14.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Темы</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ card.topicsLine }}</span></div>
+</div>
+</div>
+<sc-if value="{{ card.hasNow }}">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1);border-bottom:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Сейчас</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ card.nowLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 20px 18px;border-top:1px solid rgba(16,16,20,.07);display:flex;gap:9px">
+<sc-if value="{{ card.hasTg }}"><button onClick="{{ writeCard }}" style="flex:1;height:54px;border:0;border-radius:17px;background:#101014;color:#fff;font:700 15px 'Golos Text',sans-serif;white-space:nowrap">Написать в Telegram</button></sc-if>
+<sc-if value="{{ card.noTg }}"><button onClick="{{ likeCard }}" style="flex:1;height:54px;border:1px solid rgba(16,16,20,.14);border-radius:17px;background:#f6f5f1;font:600 13px/1.25 'Golos Text',sans-serif;padding:0 12px">Контакт скрыт — лайкни, и он напишет</button></sc-if>
+<button onClick="{{ skipCard }}" style="width:54px;height:54px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:17px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+<sc-if value="{{ card.hasTg }}"><button onClick="{{ likeCard }}" style="width:54px;height:54px;flex:none;border:0;border-radius:17px;background:oklch(.86 .2 130);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ filtersOpen }}">
+<div style="position:absolute;inset:0;z-index:8;background:rgba(16,16,20,.35);display:flex;flex-direction:column;justify-content:flex-end">
+<div style="max-height:88%;background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:sheet .22s cubic-bezier(.22,1,.36,1) both;overflow:hidden">
+<div style="flex:none;padding:16px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(16,16,20,.07)">
+<div style="font:700 20px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Фильтры</div>
+<button onClick="{{ resetFilters }}" style="height:36px;padding:0 12px;border:0;border-radius:11px;background:rgba(16,16,20,.06);font:600 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)">Сбросить</button>
+</div>
+<div style="flex:1;overflow-y:auto;padding:16px 20px;min-height:0;display:flex;flex-direction:column;gap:18px">
+<sc-for list="{{ filterGroups }}" as="g" hint-placeholder-count="4">
+<div>
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);margin-bottom:9px">{{ g.title }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:7px">
+<sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="6">
+<span style="display:contents">
+<sc-if value="{{ c.on }}"><button onClick="{{ c.toggle }}" style="min-height:36px;padding:8px 12px;border:0;border-radius:11px;background:oklch(.86 .2 130);font:600 13px 'Golos Text',sans-serif;flex:none">{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.off }}"><button onClick="{{ c.toggle }}" style="min-height:36px;padding:8px 12px;border:1px solid rgba(16,16,20,.12);border-radius:11px;background:#fff;font:500 13px 'Golos Text',sans-serif;color:rgba(16,16,20,.7);flex:none" style-hover="border-color:#101014;color:#101014">{{ c.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="flex:none;padding:12px 20px 18px;border-top:1px solid rgba(16,16,20,.07)">
+<button onClick="{{ closeFilters }}" style="width:100%;height:52px;border:0;border-radius:16px;background:#101014;color:#fff;font:700 16px 'Golos Text',sans-serif">{{ showCountLabel }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ matchOpen }}">
+<div style="position:absolute;inset:0;z-index:9;background:oklch(.86 .2 130);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 26px;text-align:center;gap:18px">
+<div style="display:flex;align-items:center;gap:-10px;position:relative;height:96px">
+<div style="width:88px;height:88px;border-radius:29px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.16) 0 3px,rgba(16,16,20,.05) 3px 7px);display:grid;place-items:center;font:700 30px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.5);border:2px solid oklch(.86 .2 130);animation:pop .4s ease-out both">{{ meCard.initial }}</div>
+<div style="width:88px;height:88px;border-radius:29px;margin-left:-18px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.16) 0 3px,rgba(16,16,20,.05) 3px 7px);display:grid;place-items:center;font:700 30px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.5);border:2px solid oklch(.86 .2 130);animation:pop .4s .08s ease-out both">{{ matchP.initial }}</div>
+</div>
+<div style="font:800 46px/0.92 'Wix Madefor Display',sans-serif;letter-spacing:-.05em;animation:fu .35s .1s ease-out both">ВЗАИМНО</div>
+<div style="font:500 15px/1.45 'Golos Text',sans-serif;max-width:270px;animation:fu .35s .16s ease-out both">{{ matchP.name }} тоже лайкнул тебя. {{ matchP.matchLine }}</div>
+<div style="width:100%;display:flex;flex-direction:column;gap:9px;margin-top:6px;animation:fu .35s .22s ease-out both">
+<button onClick="{{ writeMatch }}" style="width:100%;height:54px;border:0;border-radius:17px;background:#101014;color:#fff;font:700 16px 'Golos Text',sans-serif">Написать в Telegram</button>
+<button onClick="{{ closeMatch }}" style="width:100%;height:48px;border:0;border-radius:15px;background:rgba(16,16,20,.1);font:600 14px 'Golos Text',sans-serif">Потом</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}">
+<div style="position:absolute;left:16px;right:16px;bottom:16px;z-index:12;padding:13px 15px;background:#101014;color:#fff;border-radius:16px;font:500 13.5px/1.4 'Golos Text',sans-serif;box-shadow:0 12px 34px rgba(16,16,20,.3);animation:fu .2s ease-out both">{{ toast }}</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ showTabs }}">
+<div style="flex:none;height:66px;border-top:1px solid rgba(16,16,20,.07);display:flex;padding:8px 20px 12px;gap:8px;background:#fff">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+<span style="display:contents">
+<sc-if value="{{ t.on }}"><button onClick="{{ t.go }}" style="flex:1;border:0;border-radius:14px;background:rgba(16,16,20,.06);font:700 13px 'Golos Text',sans-serif;color:#101014;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px"><span style="width:16px;height:3px;border-radius:2px;background:oklch(.86 .2 130)"></span>{{ t.label }}</button></sc-if>
+<sc-if value="{{ t.off }}"><button onClick="{{ t.go }}" style="flex:1;border:0;border-radius:14px;background:transparent;font:500 13px 'Golos Text',sans-serif;color:rgba(16,16,20,.42);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px"><span style="width:16px;height:3px;border-radius:2px;background:transparent"></span>{{ t.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Список — вариант «сделка в одну строку»: пара читается без раскрытия</div>
+<div class="dv-card" style="width:390px;height:560px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);padding:18px 18px;display:flex;flex-direction:column;gap:8px">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(16,16,20,.4);margin-bottom:2px">24 профиля · 6 с совпадениями</div>
+<div style="display:flex;flex-direction:column;gap:1px;border-top:1px solid rgba(16,16,20,.08)">
+<div style="padding:13px 2px;border-bottom:1px solid rgba(16,16,20,.08);display:flex;gap:11px;align-items:center">
+<div style="width:38px;height:38px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">А</div>
+<div style="flex:1;min-width:0">
+<div style="font:700 15px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Аня · <span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · Дизайн · 3</span></div>
+<div style="margin-top:4px;font:500 12px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ищет <span style="color:#101014;font-weight:700;background:oklch(.86 .2 130);padding:1px 4px;border-radius:5px">команду</span> → даёт <span style="color:#101014;font-weight:700">дизайн</span></div>
+</div>
+<button style="width:36px;height:36px;flex:none;border:0;border-radius:11px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="padding:13px 2px;border-bottom:1px solid rgba(16,16,20,.08);display:flex;gap:11px;align-items:center">
+<div style="width:38px;height:38px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div style="flex:1;min-width:0">
+<div style="font:700 15px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Тимур · <span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">МФТИ · Прикл. матем. · 4</span></div>
+<div style="margin-top:4px;font:500 12px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ищет <span style="font-weight:700;background:oklch(.86 .2 130);padding:1px 4px;border-radius:5px">хакатон-тиму</span> → даёт <span style="font-weight:700">код</span></div>
+</div>
+<button style="width:36px;height:36px;flex:none;border:0;border-radius:11px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="padding:13px 2px;border-bottom:1px solid rgba(16,16,20,.08);display:flex;gap:11px;align-items:center">
+<div style="width:38px;height:38px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Л</div>
+<div style="flex:1;min-width:0">
+<div style="font:700 15px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Лиза · <span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · Медиаком · 2</span></div>
+<div style="margin-top:4px;font:500 12px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ищет стажировку → даёт <span style="font-weight:700">тексты</span></div>
+</div>
+<button style="width:36px;height:36px;flex:none;border:0;border-radius:11px;background:#101014;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12L20 4.5 13.5 20l-2.6-6.4L4.5 12Z"></path></svg></button>
+</div>
+<div style="padding:13px 2px;border-bottom:1px solid rgba(16,16,20,.08);display:flex;gap:11px;align-items:center;opacity:.55">
+<div style="width:38px;height:38px;flex:none;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 14px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">М</div>
+<div style="flex:1;min-width:0">
+<div style="font:700 15px/1.1 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Марк · <span style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ИТМО · Прогр. инженерия · 5</span></div>
+<div style="margin-top:4px;font:500 12px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.55)">контакт скрыт — только лайк</div>
+</div>
+<button style="width:36px;height:36px;flex:none;border:1px solid rgba(16,16,20,.14);border-radius:11px;background:#fff;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+<div style="margin-top:auto;font:400 11px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.42)">Плюс: пара видна без тапа. Минус: теги интересов не влезают.</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Список — вариант «сетка 2 в ряд»: быстрее сканировать, пара скрыта</div>
+<div class="dv-card" style="width:390px;height:560px;background:#f6f5f1;border-radius:32px;overflow:hidden;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:8px;align-items:center">
+<div style="flex:1;height:40px;border-radius:13px;background:#fff;border:1px solid rgba(16,16,20,.1);display:flex;align-items:center;padding:0 13px;font:400 13px 'Golos Text',sans-serif;color:rgba(16,16,20,.4)">Поиск</div>
+<div style="height:40px;padding:0 13px;border-radius:13px;background:#101014;color:#fff;display:flex;align-items:center;gap:6px;font:600 12.5px 'Golos Text',sans-serif">Фильтры<span style="min-width:18px;height:18px;border-radius:6px;background:oklch(.86 .2 130);color:#101014;display:grid;place-items:center;font:700 10px 'Golos Text',sans-serif">3</span></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="padding:13px;background:#fff;border-radius:18px;border:1px solid rgba(16,16,20,.08);display:flex;flex-direction:column;gap:8px">
+<div style="width:44px;height:44px;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 16px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">А</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Аня</div><div style="margin-top:3px;font:500 10.5px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · Дизайн · 3 курс</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px"><span style="padding:4px 7px;border-radius:7px;background:oklch(.86 .2 130);font:600 10.5px 'Golos Text',sans-serif">2 совпадения</span><span style="padding:4px 7px;border-radius:7px;background:rgba(16,16,20,.05);font:500 10.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)">дизайн</span></div>
+<button style="height:36px;border:0;border-radius:11px;background:#101014;color:#fff;font:600 12px 'Golos Text',sans-serif">В Telegram</button>
+</div>
+<div style="padding:13px;background:#fff;border-radius:18px;border:1px solid rgba(16,16,20,.08);display:flex;flex-direction:column;gap:8px">
+<div style="width:44px;height:44px;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 16px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Т</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Тимур</div><div style="margin-top:3px;font:500 10.5px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">МФТИ · Прикл. матем. · 4</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px"><span style="padding:4px 7px;border-radius:7px;background:oklch(.86 .2 130);font:600 10.5px 'Golos Text',sans-serif">2 совпадения</span><span style="padding:4px 7px;border-radius:7px;background:rgba(16,16,20,.05);font:500 10.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)">ML</span></div>
+<button style="height:36px;border:0;border-radius:11px;background:#101014;color:#fff;font:600 12px 'Golos Text',sans-serif">В Telegram</button>
+</div>
+<div style="padding:13px;background:#fff;border-radius:18px;border:1px solid rgba(16,16,20,.08);display:flex;flex-direction:column;gap:8px">
+<div style="width:44px;height:44px;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 16px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Л</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Лиза</div><div style="margin-top:3px;font:500 10.5px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ВШЭ · Медиаком · 2 курс</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px"><span style="padding:4px 7px;border-radius:7px;background:rgba(16,16,20,.05);font:500 10.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)">кино</span><span style="padding:4px 7px;border-radius:7px;background:rgba(16,16,20,.05);font:500 10.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)">монтаж</span></div>
+<button style="height:36px;border:0;border-radius:11px;background:#101014;color:#fff;font:600 12px 'Golos Text',sans-serif">В Telegram</button>
+</div>
+<div style="padding:13px;background:#fff;border-radius:18px;border:1px solid rgba(16,16,20,.08);display:flex;flex-direction:column;gap:8px">
+<div style="width:44px;height:44px;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 16px 'Wix Madefor Display',sans-serif;color:rgba(16,16,20,.45)">Д</div>
+<div><div style="font:700 16px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.03em">Даша</div><div style="margin-top:3px;font:500 10.5px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">МГУ · Экономика · 1 курс</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px"><span style="padding:4px 7px;border-radius:7px;background:oklch(.86 .2 130);font:600 10.5px 'Golos Text',sans-serif">1 совпадение</span></div>
+<button style="height:36px;border:0;border-radius:11px;background:#101014;color:#fff;font:600 12px 'Golos Text',sans-serif">В Telegram</button>
+</div>
+</div>
+<div style="margin-top:auto;font:400 11px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.42)">Плюс: плотность. Минус: «что ищу ↔ чем могу» уходит в раскрытие.</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Мэтч — вариант «плашка снизу»: не выбивает из ленты</div>
+<div class="dv-card" style="width:390px;height:480px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 20px 50px rgba(16,16,20,.16),0 0 0 1px rgba(16,16,20,.09);position:relative;display:flex;flex-direction:column">
+<div style="flex:1;padding:20px;display:flex;flex-direction:column;gap:10px;filter:blur(1.5px);opacity:.5">
+<div style="font:700 24px/1.05 'Wix Madefor Display',sans-serif;letter-spacing:-.035em">Кай</div>
+<div style="font:500 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">ИТМО · ПМИ · 2 курс</div>
+<div style="height:60px;border-radius:16px;background:rgba(16,16,20,.05)"></div>
+<div style="height:80px;border-radius:16px;background:rgba(16,16,20,.05)"></div>
+</div>
+<div style="position:absolute;left:12px;right:12px;bottom:12px;padding:18px;border-radius:24px;background:oklch(.86 .2 130);display:flex;flex-direction:column;gap:13px;box-shadow:0 -6px 30px rgba(16,16,20,.14)">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="display:flex"><div style="width:44px;height:44px;border-radius:15px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.18) 0 3px,rgba(16,16,20,.05) 3px 7px);border:2px solid oklch(.86 .2 130)"></div><div style="width:44px;height:44px;border-radius:15px;margin-left:-12px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.18) 0 3px,rgba(16,16,20,.05) 3px 7px);border:2px solid oklch(.86 .2 130)"></div></div>
+<div><div style="font:800 22px/1 'Wix Madefor Display',sans-serif;letter-spacing:-.045em">Взаимно с Каем</div><div style="margin-top:4px;font:500 12px 'Golos Text',sans-serif">Ты можешь войти в команду, он — дать фидбек</div></div>
+</div>
+<div style="display:flex;gap:8px">
+<button style="flex:1;height:48px;border:0;border-radius:15px;background:#101014;color:#fff;font:700 14.5px 'Golos Text',sans-serif">Написать в Telegram</button>
+<button style="width:48px;height:48px;border:0;border-radius:15px;background:rgba(16,16,20,.12);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="dv-opt" id="1g">
+<div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Онбординг-шаг — вариант «один вопрос на экран, крупно»</div>
+<div class="dv-card" style="width:390px;height:560px;background:#101014;color:#fff;border-radius:32px;overflow:hidden;box-shadow:0 20px 50px rgba(16,16,20,.22);padding:24px 22px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:4px"><span style="flex:1;height:3px;border-radius:2px;background:oklch(.86 .2 130)"></span><span style="flex:1;height:3px;border-radius:2px;background:oklch(.86 .2 130)"></span><span style="flex:1;height:3px;border-radius:2px;background:oklch(.86 .2 130)"></span><span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></span><span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></span><span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></span></div>
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)">Шаг 3 из 8</div>
+<div style="font:800 40px/0.98 'Wix Madefor Display',sans-serif;letter-spacing:-.05em">Какой у тебя курс?</div>
+<div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:4px">
+<span style="min-width:64px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font:600 17px 'Wix Madefor Display',sans-serif;text-align:center">1</span>
+<span style="min-width:64px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font:600 17px 'Wix Madefor Display',sans-serif;text-align:center">2</span>
+<span style="min-width:64px;padding:14px 16px;border-radius:16px;background:oklch(.86 .2 130);color:#101014;font:700 17px 'Wix Madefor Display',sans-serif;text-align:center">3</span>
+<span style="min-width:64px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font:600 17px 'Wix Madefor Display',sans-serif;text-align:center">4</span>
+<span style="min-width:64px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font:600 17px 'Wix Madefor Display',sans-serif;text-align:center">5</span>
+<span style="min-width:64px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font:600 17px 'Wix Madefor Display',sans-serif;text-align:center">6</span>
+<span style="padding:14px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font:600 15px 'Golos Text',sans-serif">выпускник</span>
+</div>
+<div style="flex:1"></div>
+<div style="font:400 12px/1.5 'Golos Text',sans-serif;color:rgba(255,255,255,.45)">Курс нужен, чтобы фильтр «свои по потоку» работал. Поменять можно в профиле.</div>
+<div style="display:flex;gap:9px">
+<button style="height:54px;padding:0 20px;border:1px solid rgba(255,255,255,.2);border-radius:17px;background:transparent;color:#fff;font:600 15px 'Golos Text',sans-serif">Назад</button>
+<button style="flex:1;height:54px;border:0;border-radius:17px;background:oklch(.86 .2 130);color:#101014;font:700 16px 'Golos Text',sans-serif">Дальше</button>
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Дальше можно: «в списке ставь <a class="dv-oid" href="#1d">1d</a>» · «мэтч как <a class="dv-oid" href="#1f">1f</a>, убери фулскрин» · «покажи пустые состояния и бан»</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;onboarding&quot;,&quot;catalog&quot;,&quot;profile&quot;],&quot;default&quot;:&quot;onboarding&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Прототип&quot;},&quot;defaultMode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;feed&quot;,&quot;list&quot;],&quot;default&quot;:&quot;feed&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Прототип&quot;},&quot;showMatchBadges&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Прототип&quot;}}">
+const SEEK = ["сооснователя","команду в проект","стажировку","ментора","хакатон-тиму","учиться вместе","фидбек по проекту","общение по интересам"];
+const OFFER = ["стать сооснователем","войти в команду","реферал на стажировку","быть ментором","собрать хакатон-тиму","учиться вместе","дать фидбек","просто пообщаться"];
+const UNIS = ["ВШЭ","МГУ","МФТИ","ИТМО","МГТУ им. Баумана","СПбГУ","РАНХиГС","НИТУ МИСИС"];
+const PROGS = {
+  "ВШЭ":["ПМИ","Дизайн","Медиакоммуникации","Экономика","Юриспруденция","Городское планирование"],
+  "МГУ":["Экономика","Физика","Биоинформатика","Журналистика"],
+  "МФТИ":["Прикладная математика","Прикладная физика","Биотех"],
+  "ИТМО":["Программная инженерия","ПМИ","Геймдев","Фотоника"],
+  "МГТУ им. Баумана":["Робототехника","Космонавтика","Информатика"],
+  "СПбГУ":["Матобеспечение","Социология","Востоковедение"],
+  "РАНХиГС":["Юриспруденция","ГМУ","Реклама и PR"],
+  "НИТУ МИСИС":["Материаловедение","Информатика","Металлургия"]
+};
+const CAMPUS = { "ВШЭ":["Покровка","Мясницкая","Шаболовка","Хитровка"], "ИТМО":["Кронверкский","Ломоносова"], "МГУ":["ГЗ","Шуваловский"] };
+const COURSES = ["1","2","3","4","5","6","выпускник"];
+const INTERESTS = ["ML","стартапы","дизайн","музыка","кино","спорт","шахматы","литература","робототехника","финансы","экология","фотография","геймдев","урбанистика","волонтёрство","подкасты"];
+const SKILLS = ["Python","Figma","React","After Effects","Excel","SQL","Unity","копирайтинг","публичные выступления","монтаж","3D","английский C1"];
+
+const PEOPLE = [
+  {id:1,name:"Аня",uni:"ВШЭ",program:"Дизайн",campus:"Покровка",course:"3",interests:["дизайн","фотография","зины"],skills:["Figma","After Effects"],seek:[1,6],offer:[3,6],about:"Делаю визуал для студенческих проектов: афиши, лендинги, печать. Люблю плотную типографику и дедлайны, которые не сдвигают.",working:"зин про кампусные подвалы",links:["behance.net/anya"],tg:"@anya_ui"},
+  {id:2,name:"Тимур",uni:"МФТИ",program:"Прикладная математика",campus:"",course:"4",interests:["ML","робототехника","шахматы"],skills:["Python","SQL"],seek:[0,4],offer:[1,3],about:"Пишу пайплайны на Python, второй год в лаборатории. Ищу тех, кто доводит проект до демо, а не до слайдов.",working:"классификатор для лабы",links:["github.com/timur"],tg:"@timmath"},
+  {id:3,name:"Лиза",uni:"ВШЭ",program:"Медиакоммуникации",campus:"Хитровка",course:"2",interests:["кино","подкасты","литература"],skills:["копирайтинг","монтаж"],seek:[2,7],offer:[6,4],about:"Пишу и монтирую. Веду подкаст про то, как студенты выживают в Москве, вышло 11 выпусков.",working:"сезон подкаста",links:[],tg:"@liza_media"},
+  {id:4,name:"Марк",uni:"ИТМО",program:"Программная инженерия",campus:"Кронверкский",course:"5",interests:["геймдев","музыка"],skills:["Unity","React"],seek:[1,5],offer:[4,5],about:"Делаю маленькие игры на Unity, две в стиме. Хочу собрать команду на джем и не тащить всё одному.",working:"платформер про метро",links:["itch.io/mark"],tg:""},
+  {id:5,name:"Даша",uni:"МГУ",program:"Экономика",campus:"ГЗ",course:"1",interests:["финансы","стартапы","спорт"],skills:["Excel","английский C1"],seek:[3,5],offer:[6,7],about:"Первый курс, разбираюсь, куда идти: финансы или продукт. Готова считать модели за компанию и опыт.",working:"",links:[],tg:"@dasha_e"},
+  {id:6,name:"Артём",uni:"МГТУ им. Баумана",program:"Робототехника",campus:"",course:"3",interests:["робототехника","3D","музыка"],skills:["3D","Python"],seek:[4,6],offer:[1,5],about:"Печатаю и собираю железо, был на четырёх хакатонах. Могу закрыть прототип, если есть кто-то по софту.",working:"манипулятор на сервах",links:[],tg:"@artem_rb"},
+  {id:7,name:"Соня",uni:"РАНХиГС",program:"Юриспруденция",campus:"",course:"3",interests:["урбанистика","волонтёрство","литература"],skills:["публичные выступления","копирайтинг"],seek:[6,7],offer:[3,7],about:"Занимаюсь городскими инициативами и юридической клиникой. Умею собрать людей и объяснить сложное простым языком.",working:"гид по студсоветам",links:["t.me/sonya_notes"],tg:"@sonya_law"},
+  {id:8,name:"Кай",uni:"ИТМО",program:"ПМИ",campus:"Ломоносова",course:"2",interests:["ML","стартапы","геймдев"],skills:["Python","React"],seek:[0,1],offer:[5,6],about:"Второй курс, пилю пет-проекты быстрее, чем закрываю лабы. Ищу тех, с кем можно собрать что-то за две недели.",working:"бот для расписания",links:["github.com/kai"],tg:"@kai_dev"}
+];
+const MUTUAL = [2,5,8];
+
+const ME_START = {name:"Кирилл",uni:"",program:"",campus:"",course:"",interests:[],skills:[],seek:[],offer:[],about:"",working:"",links:[""]};
+const ME_DEMO = {name:"Кирилл",uni:"ВШЭ",program:"ПМИ",campus:"Покровка",course:"3",interests:["ML","стартапы","музыка"],skills:["Python","React"],seek:[1,4,6],offer:[1,5,6],about:"Третий курс ПМИ. Пишу на Python и React, второй год в студенческом хакатон-движе. Ищу команду, где не надо объяснять, зачем коммитить каждый день.",working:"трекер привычек для кампуса",links:["github.com/kirill"]};
+
+class Component extends DCLogic {
+  state = {
+    screen: null, step: 0, mode: null, seen: 0,
+    liked: [], skipped: [], blocked: [],
+    me: ME_START, dictQuery: "", q: "",
+    openId: null, menuOpen: false, filtersOpen: false,
+    filters: {uni:[],program:[],campus:[],course:[],interests:[],skills:[],seek:[],offer:[]},
+    match: null, hidden: false, toast: null
+  };
+
+  scr() { return this.state.screen || this.props.startScreen || "onboarding"; }
+  md() { return this.state.mode || this.props.defaultMode || "feed"; }
+  flash(t) {
+    clearTimeout(this._t);
+    this.setState({toast:t});
+    this._t = setTimeout(() => this.setState({toast:null}), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  go(screen, extra) { this.setState(Object.assign({screen, menuOpen:false}, extra || {})); }
+  toggle(field, val, max) {
+    this.setState(s => {
+      const arr = (s.me[field] || []).slice();
+      const i = arr.indexOf(val);
+      if (i >= 0) arr.splice(i, 1);
+      else if (!max || arr.length < max) arr.push(val);
+      else return null;
+      return {me: Object.assign({}, s.me, {[field]: arr})};
+    });
+  }
+  toggleFilter(field, val) {
+    this.setState(s => {
+      const arr = s.filters[field].slice();
+      const i = arr.indexOf(val);
+      if (i >= 0) arr.splice(i, 1); else arr.push(val);
+      return {filters: Object.assign({}, s.filters, {[field]: arr})};
+    });
+  }
+  setMe(k, v) { this.setState(s => ({me: Object.assign({}, s.me, {[k]: v})})); }
+
+  cardOf(p) {
+    const me = this.state.me;
+    const mo = me.offer || [], ms = me.seek || [];
+    const seekHot = p.seek.filter(i => mo.indexOf(i) >= 0).map(i => SEEK[i]);
+    const seekCold = p.seek.filter(i => mo.indexOf(i) < 0).map(i => SEEK[i]);
+    const offerHot = p.offer.filter(i => ms.indexOf(i) >= 0).map(i => OFFER[i]);
+    const offerCold = p.offer.filter(i => ms.indexOf(i) < 0).map(i => OFFER[i]);
+    const n = seekHot.length + offerHot.length;
+    const word = n === 1 ? "совпадение" : (n < 5 ? "совпадения" : "совпадений");
+    const badges = this.props.showMatchBadges !== false;
+    return Object.assign({}, p, {
+      initial: p.name.charAt(0),
+      meta: p.uni + " · " + p.program + (p.campus ? " · " + p.campus : ""),
+      metaShort: p.uni + " · " + p.program,
+      courseLabel: p.course === "выпускник" ? "выпускник" : p.course + " курс",
+      seekHot: badges ? seekHot : [], seekCold: badges ? seekCold : p.seek.map(i => SEEK[i]),
+      offerHot: badges ? offerHot : [], offerCold: badges ? offerCold : p.offer.map(i => OFFER[i]),
+      hasMatch: badges && n > 0, matchLabel: n + " " + word, matchShort: n + " ×",
+      hasSeekHot: seekHot.length > 0, hasOfferHot: offerHot.length > 0,
+      seekHotLine: seekHot.join(", "), offerHotLine: offerHot.join(", "),
+      matchLine: offerHot.length ? "Он может: " + offerHot.join(", ") + "." : "Вы ищете похожее.",
+      hasTg: !!p.tg, noTg: !p.tg, hasLinks: p.links.length > 0,
+      hotTags: badges && n > 0 ? [seekHot[0] || offerHot[0]] : [],
+      seekTopHot: seekHot.slice(0, 1), seekTopCold: seekHot.length ? [] : p.seek.slice(0, 1).map(i => SEEK[i]),
+      offerTopHot: offerHot.slice(0, 1), offerTopCold: offerHot.length ? [] : p.offer.slice(0, 1).map(i => OFFER[i]),
+      matchCount: n, uniCourse: p.uni + " · " + (p.course === "выпускник" ? "выпускник" : p.course + " курс"),
+      topicsLine: p.interests.concat(p.skills).join(" · "),
+      nowLine: [p.working].concat(p.links).filter(Boolean).join(" · "),
+      hasNow: !!(p.working || p.links.length),
+      matchPair: offerHot.length ? "он тебе — " + offerHot[0] : (seekHot.length ? "ты ему — " + seekHot[0] : ""),
+      coldTags: p.interests.slice(0, 2)
+    });
+  }
+
+  visible() {
+    const st = this.state;
+    return PEOPLE.filter(p => st.blocked.indexOf(p.id) < 0);
+  }
+
+  chip(field, val, max) {
+    const arr = this.state.me[field] || [];
+    const on = arr.indexOf(val) >= 0;
+    return {label: val, on, off: !on, toggle: () => this.toggle(field, val, max)};
+  }
+  idxChip(field, i, dict) {
+    const arr = this.state.me[field] || [];
+    const on = arr.indexOf(i) >= 0;
+    return {label: dict[i], on, off: !on, toggle: () => this.toggle(field, i)};
+  }
+  fchip(field, val) {
+    const on = this.state.filters[field].indexOf(val) >= 0;
+    return {label: val, on, off: !on, toggle: () => this.toggleFilter(field, val)};
+  }
+
+  renderVals() {
+    const st = this.state, me = st.me, screen = this.scr(), mode = this.md();
+    const step = st.step;
+    const isOnb = screen === "onboarding", isCat = screen === "catalog";
+    const isFeed = isCat && mode === "feed", isList = isCat && mode === "list";
+    const v = this.visible();
+
+    // onboarding config
+    const uniRows = UNIS.filter(u => u.toLowerCase().indexOf(st.dictQuery.toLowerCase()) >= 0)
+      .map(u => ({label: u, on: me.uni === u, off: me.uni !== u, pick: () => this.setState(s => ({me: Object.assign({}, s.me, {uni: u, program: "", campus: ""}), dictQuery: ""}))}));
+    const progRows = (PROGS[me.uni] || []).filter(p => p.toLowerCase().indexOf(st.dictQuery.toLowerCase()) >= 0)
+      .map(p => ({label: p, on: me.program === p, off: me.program !== p, pick: () => this.setMe("program", p)}));
+    const campRows = (CAMPUS[me.uni] || []).map(c => ({label: c, on: me.campus === c, off: me.campus !== c, pick: () => this.setMe("campus", me.campus === c ? "" : c)}));
+    const courseRows = COURSES.map(c => ({label: c === "выпускник" ? "Выпускник" : c + " курс", on: me.course === c, off: me.course !== c, pick: () => this.setMe("course", c)}));
+
+    const ONB = [
+      {kicker: "gaz · для своих на кампусе", title: "Найди своих за один тап", sub: "Каталог студентов, открытый целиком. Никаких лимитов, гейтов и лишних анкет.", next: "Погнали"},
+      {kicker: "Шаг 1 из 8", title: "Где ты учишься?", sub: "Список закрытый — если вуза нет, напиши админам.", next: "Дальше"},
+      {kicker: "Шаг 2 из 8", title: "Направление и кампус", sub: "Кампус — по желанию.", next: "Дальше"},
+      {kicker: "Шаг 3 из 8", title: "Какой у тебя курс?", sub: "", next: "Дальше"},
+      {kicker: "Шаг 4 из 8", title: "Как тебя звать?", sub: "", next: "Дальше"},
+      {kicker: "Шаг 5 из 8", title: "Чем увлекаешься?", sub: "Интересы — обязательно, навыки — если хочешь.", next: "Дальше"},
+      {kicker: "Шаг 6 из 8", title: "Что ищу ↔ чем могу помочь", sub: "Это ядро gaz: по этой паре другие видят, где вы пересекаетесь.", next: "Дальше"},
+      {kicker: "Шаг 7 из 8", title: "Пара слов о себе", sub: "Без резюме. Как рассказал бы в курилке.", next: "Дальше"},
+      {kicker: "Готово", title: "Всё, ты в каталоге", sub: "", next: "В каталог"}
+    ];
+    const cfg = ONB[step] || ONB[0];
+    const need = [
+      true,
+      !!me.uni,
+      !!me.program,
+      !!me.course,
+      !!(me.name || "").trim(),
+      (me.interests || []).length >= 1,
+      (me.seek || []).length >= 1,
+      (me.about || "").trim().length > 0,
+      true
+    ];
+    const blocked = [
+      "", "Выбери вуз", "Выбери направление", "Выбери курс", "Впиши имя",
+      "Выбери хотя бы 1 интерес", "Выбери, что ищешь", "Заполни «о себе»", ""
+    ];
+
+    let chipGroups = [];
+    if (step === 5) chipGroups = [
+      {title: "Интересы", hint: (me.interests || []).length + " / 8", chips: INTERESTS.map(i => this.chip("interests", i, 8))},
+      {title: "Навыки", hint: "опционально", chips: SKILLS.map(i => this.chip("skills", i))}
+    ];
+    if (step === 6) chipGroups = [
+      {title: "Что ищу", hint: "обязательно", chips: SEEK.map((_, i) => this.idxChip("seek", i, SEEK))},
+      {title: "Чем могу помочь", hint: "опционально", chips: OFFER.map((_, i) => this.idxChip("offer", i, OFFER))}
+    ];
+
+    let rows = [];
+    if (step === 1) rows = uniRows;
+    if (step === 2) rows = progRows.concat(campRows);
+    if (step === 3) rows = courseRows;
+
+    const nextStep = () => {
+      if (step >= 8) { this.setState({screen: "catalog", step: 0}); this.flash("Профиль создан. Каталог открыт целиком."); return; }
+      this.setState({step: step + 1, dictQuery: ""});
+    };
+    const backStep = () => {
+      if (isOnb) { if (step > 0) this.setState({step: step - 1, dictQuery: ""}); return; }
+      if (st.openId) { this.setState({openId: null, menuOpen: false}); return; }
+      if (screen === "edit") { this.go("profile"); return; }
+      this.go("catalog");
+    };
+
+    // catalog
+    const feedList = v.filter(p => st.skipped.indexOf(p.id) < 0);
+    const feed = feedList.map((p, i) => {
+      const c = this.cardOf(p);
+      c.isFirst = i === 0;
+      c.like = () => {
+        if (MUTUAL.indexOf(p.id) >= 0) this.setState(s => ({liked: s.liked.concat([p.id]), match: p}));
+        else { this.setState(s => ({liked: s.liked.concat([p.id])})); this.flash("Лайк улетел. Если ответит взаимно — покажем."); }
+      };
+      c.skip = () => { this.setState(s => ({skipped: s.skipped.concat([p.id])})); };
+      c.write = () => this.flash("Открывается чат Telegram с " + p.tg);
+      c.open = () => this.setState({openId: p.id});
+      return c;
+    });
+
+    const f = st.filters;
+    const inF = (arr, val) => arr.length === 0 || arr.indexOf(val) >= 0;
+    const someF = (arr, vals) => arr.length === 0 || arr.some(x => vals.indexOf(x) >= 0);
+    const query = st.q.trim().toLowerCase();
+    const listRaw = v.filter(p =>
+      inF(f.uni, p.uni) && inF(f.program, p.program) && inF(f.campus, p.campus) && inF(f.course, p.course) &&
+      someF(f.interests, p.interests) && someF(f.skills, p.skills) &&
+      someF(f.seek, p.seek.map(i => SEEK[i])) && someF(f.offer, p.offer.map(i => OFFER[i])) &&
+      (!query || p.name.toLowerCase().indexOf(query) >= 0 || p.about.toLowerCase().indexOf(query) >= 0)
+    );
+    const list = listRaw.map(p => {
+      const c = this.cardOf(p);
+      c.open = () => this.setState({openId: p.id});
+      c.write = () => this.flash("Открывается чат Telegram с " + p.tg);
+      return c;
+    });
+
+    const filterCount = Object.keys(f).reduce((n, k) => n + f[k].length, 0);
+    const progUniverse = f.uni.length ? f.uni.reduce((a, u) => a.concat(PROGS[u] || []), []) : Object.keys(PROGS).reduce((a, u) => a.concat(PROGS[u]), []);
+    const campUniverse = Object.keys(CAMPUS).reduce((a, u) => a.concat(CAMPUS[u]), []);
+    const filterGroups = [
+      {title: "Вуз", chips: UNIS.map(x => this.fchip("uni", x))},
+      {title: "Направление", chips: progUniverse.filter((x, i, a) => a.indexOf(x) === i).map(x => this.fchip("program", x))},
+      {title: "Кампус", chips: campUniverse.map(x => this.fchip("campus", x))},
+      {title: "Курс", chips: COURSES.map(x => this.fchip("course", x))},
+      {title: "Интересы", chips: INTERESTS.map(x => this.fchip("interests", x))},
+      {title: "Навыки", chips: SKILLS.map(x => this.fchip("skills", x))},
+      {title: "Что ищет", chips: SEEK.map(x => this.fchip("seek", x))},
+      {title: "Чем может помочь", chips: OFFER.map(x => this.fchip("offer", x))}
+    ];
+
+    const openP = st.openId ? PEOPLE.filter(p => p.id === st.openId)[0] : null;
+    const card = openP ? this.cardOf(openP) : {seekHot: [], seekCold: [], offerHot: [], offerCold: [], interests: [], skills: [], links: []};
+
+    const meCard = this.cardOf(Object.assign({}, ME_DEMO, me, {
+      seek: me.seek && me.seek.length ? me.seek : ME_DEMO.seek,
+      offer: me.offer && me.offer.length ? me.offer : ME_DEMO.offer,
+      interests: me.interests && me.interests.length ? me.interests : ME_DEMO.interests,
+      skills: me.skills && me.skills.length ? me.skills : ME_DEMO.skills,
+      about: me.about || ME_DEMO.about, links: [], tg: "@me", id: 0
+    }));
+    meCard.seek = (me.seek && me.seek.length ? me.seek : ME_DEMO.seek).map(i => SEEK[i]);
+    meCard.offer = (me.offer && me.offer.length ? me.offer : ME_DEMO.offer).map(i => OFFER[i]);
+
+    const navDefs = [
+      {label: "Онбординг", test: isOnb && step === 0, act: () => this.setState({screen: "onboarding", step: 0, me: ME_START})},
+      {label: "Шаг: вуз", test: isOnb && step === 1, act: () => this.setState({screen: "onboarding", step: 1})},
+      {label: "Шаг: пара «ищу/могу»", test: isOnb && step === 6, act: () => this.setState({screen: "onboarding", step: 6, me: Object.assign({}, ME_DEMO, {seek: [], offer: []})})},
+      {label: "Шаг: о себе", test: isOnb && step === 7, act: () => this.setState({screen: "onboarding", step: 7, me: Object.assign({}, ME_DEMO, {about: ""})})},
+      {label: "Готово", test: isOnb && step === 8, act: () => this.setState({screen: "onboarding", step: 8, me: ME_DEMO})},
+      {label: "Лента", test: isFeed && !st.openId && !st.match, act: () => this.setState({screen: "catalog", mode: "feed", me: (me.uni && (me.seek || []).length && (me.about || "").trim()) ? me : ME_DEMO, openId: null, match: null, filtersOpen: false})},
+      {label: "Список + фильтры", test: isList && !st.openId && !st.match, act: () => this.setState({screen: "catalog", mode: "list", me: (me.uni && (me.seek || []).length && (me.about || "").trim()) ? me : ME_DEMO, openId: null, match: null, filtersOpen: false})},
+      {label: "Полная карточка", test: !!st.openId, act: () => this.setState({screen: "catalog", mode: "list", me: (me.uni && (me.seek || []).length && (me.about || "").trim()) ? me : ME_DEMO, openId: 1, match: null, filtersOpen: false})},
+      {label: "Мэтч", test: !!st.match, act: () => this.setState({screen: "catalog", mode: "feed", me: (me.uni && (me.seek || []).length && (me.about || "").trim()) ? me : ME_DEMO, match: PEOPLE[7], openId: null, filtersOpen: false})},
+      {label: "Мой профиль", test: screen === "profile", act: () => this.setState({screen: "profile", me: (me.uni && (me.seek || []).length && (me.about || "").trim()) ? me : ME_DEMO, openId: null, match: null})},
+      {label: "Редактирование", test: screen === "edit", act: () => this.setState({screen: "edit", me: (me.uni && (me.seek || []).length && (me.about || "").trim()) ? me : ME_DEMO, openId: null, match: null})}
+    ];
+
+    const aboutLen = (me.about || "").length;
+
+    return {
+      nav: navDefs.map(n => ({label: n.label, on: n.test, off: !n.test, go: n.act})),
+      headerNote: isOnb ? "" : (isFeed ? "лента" : (isList ? "каталог" : (screen === "profile" ? "профиль" : ""))),
+      showBack: isOnb ? step > 0 : (screen === "edit" || !!st.openId),
+      back: backStep,
+      isOnb, notOnb: !isOnb, isCat, isFeed, isList,
+      isProf: screen === "profile" && !st.openId,
+      isEdit: screen === "edit",
+      showTabs: isCat || screen === "profile" || screen === "edit",
+      tabs: [
+        {label: "Каталог", on: isCat, off: !isCat, go: () => this.setState({screen: "catalog", openId: null})},
+        {label: "Профиль", on: screen === "profile" || screen === "edit", off: !(screen === "profile" || screen === "edit"), go: () => this.setState({screen: "profile", openId: null})}
+      ],
+      modes: [
+        {label: "Лента", on: mode === "feed", off: mode !== "feed", go: () => this.setState({mode: "feed"})},
+        {label: "Список", on: mode === "list", off: mode !== "list", go: () => this.setState({mode: "list"})}
+      ],
+
+      segs: ONB.map((_, i) => ({on: i <= step, off: i > step})),
+      onbKicker: cfg.kicker, onbTitle: cfg.title, onbSub: cfg.sub,
+      isS0: step === 0, isS4: step === 4, isS7: step === 7, isS8: step === 8,
+      welcomeBullets: [
+        {n: "1", t: "Каталог открыт целиком", d: "Видно всех сразу — свайпы не обязательны."},
+        {n: "2", t: "Пара «ищу ↔ могу»", d: "Подсветим, где вы пересекаетесь."},
+        {n: "3", t: "Один тап до чата", d: "Кнопка ведёт прямо в личку Telegram."}
+      ],
+      hasSearch: step === 1 || step === 2,
+      hasRows: rows.length > 0 || step === 1 || step === 2 || step === 3,
+      rows, rowsEmpty: rows.length === 0,
+      hasChips: chipGroups.length > 0, chipGroups,
+      dictQuery: st.dictQuery,
+      setDictQuery: e => this.setState({dictQuery: e.target.value}),
+      me, setName: e => this.setMe("name", e.target.value),
+      setAbout: e => this.setMe("about", e.target.value.slice(0, 300)),
+      setWorking: e => this.setMe("working", e.target.value.slice(0, 120)),
+      aboutCount: aboutLen + " / 300",
+      workCount: (me.working || "").length + " / 120",
+      linkFields: (me.links || [""]).map((l, i) => ({
+        value: l, ph: i === 0 ? "github.com/ты" : "ещё ссылка",
+        set: e => this.setState(s => { const a = (s.me.links || [""]).slice(); a[i] = e.target.value; return {me: Object.assign({}, s.me, {links: a})}; })
+      })),
+      canAddLink: (me.links || [""]).length < 3,
+      addLink: () => this.setState(s => ({me: Object.assign({}, s.me, {links: (s.me.links || [""]).concat([""])})})),
+      meSeekLine: (me.seek && me.seek.length ? me.seek : ME_DEMO.seek).map(i => SEEK[i]).join(", "),
+      meOfferLine: (me.offer && me.offer.length ? me.offer : ME_DEMO.offer).map(i => OFFER[i]).join(", ") || "—",
+      canGoBack: isOnb && step > 0,
+      canNext: !!need[step], cantNext: !need[step],
+      nextLabel: cfg.next, blockedLabel: blocked[step] || "Заполни поле",
+      next: nextStep,
+
+      feed, feedEmpty: feed.length === 0,
+      resetSkipped: () => this.setState({skipped: []}),
+      list, listEmpty: list.length === 0,
+      q: st.q, setQ: e => this.setState({q: e.target.value}),
+      filtersOpen: st.filtersOpen,
+      openFilters: () => this.setState({filtersOpen: true}),
+      closeFilters: () => this.setState({filtersOpen: false}),
+      filterGroups, filterCount, hasFilters: filterCount > 0,
+      showCountLabel: listRaw.length ? "Показать " + listRaw.length : "Никого не нашлось",
+      resetFilters: () => this.setState({filters: {uni: [], program: [], campus: [], course: [], interests: [], skills: [], seek: [], offer: []}, q: ""}),
+
+      showCard: !!st.openId, card,
+      overlayStyle: {position: "absolute", inset: 0, zIndex: 6, background: "#fff", display: "flex", flexDirection: "column", animation: "fu .2s ease-out both"},
+      closeCard: () => this.setState({openId: null, menuOpen: false}),
+      menuOpen: st.menuOpen,
+      toggleMenu: () => this.setState(s => ({menuOpen: !s.menuOpen})),
+      report: () => { this.setState({menuOpen: false}); this.flash("Жалоба ушла модераторам."); },
+      block: () => { this.setState(s => ({blocked: s.blocked.concat([s.openId]), openId: null, menuOpen: false})); this.flash("Заблокирован. Вы больше не увидите друг друга."); },
+      writeCard: () => this.flash("Открывается чат Telegram с " + card.tg),
+      likeCard: () => {
+        if (MUTUAL.indexOf(card.id) >= 0) this.setState({match: openP, openId: null});
+        else { this.setState({openId: null}); this.flash("Лайк улетел."); }
+      },
+      skipCard: () => { this.setState(s => ({skipped: s.skipped.concat([s.openId]), openId: null})); },
+
+      matchOpen: !!st.match, matchP: st.match ? this.cardOf(st.match) : {},
+      closeMatch: () => this.setState({match: null}),
+      writeMatch: () => { const m = st.match; this.setState({match: null}); this.flash("Открывается чат Telegram с " + (m ? m.tg : "")); },
+
+      meCard, hidden: st.hidden, notHidden: !st.hidden,
+      hideLabel: st.hidden ? "Показать в каталоге" : "Скрыть профиль",
+      toggleHidden: () => { this.setState(s => ({hidden: !s.hidden})); this.flash(st.hidden ? "Профиль снова в каталоге." : "Профиль скрыт. Данные сохранены."); },
+      deleteProfile: () => { this.setState({screen: "onboarding", step: 0, me: ME_START, liked: [], skipped: [], hidden: false}); this.flash("Профиль удалён. Ты снова новичок."); },
+      goEdit: () => this.go("edit"),
+      goProfile: () => { this.go("profile"); this.flash("Сохранено."); },
+      editRows: [
+        {label: "Вуз", value: me.uni || ME_DEMO.uni, go: () => this.setState({screen: "onboarding", step: 1})},
+        {label: "Направление · кампус", value: (me.program || ME_DEMO.program) + " · " + (me.campus || ME_DEMO.campus), go: () => this.setState({screen: "onboarding", step: 2})},
+        {label: "Курс", value: (me.course || ME_DEMO.course) + " курс", go: () => this.setState({screen: "onboarding", step: 3})},
+        {label: "Интересы и навыки", value: (me.interests && me.interests.length ? me.interests : ME_DEMO.interests).join(", "), go: () => this.setState({screen: "onboarding", step: 5})},
+        {label: "Что ищу · чем могу", value: (me.seek && me.seek.length ? me.seek : ME_DEMO.seek).length + " + " + (me.offer && me.offer.length ? me.offer : ME_DEMO.offer).length + " тегов", go: () => this.setState({screen: "onboarding", step: 6})}
+      ],
+      toast: st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

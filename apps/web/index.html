@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <!-- iOS не превращает числа/даты в синие «телефонные» ссылки -->
+    <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+    <title>gaz</title>
+    <!-- Telegram Mini App bridge — даёт window.Telegram.WebApp (initData, пользователь, ready/expand) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Те же шрифты, что и в эталоне gaz.dc.decoded.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700;800&family=Rubik:wght@500;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,282 @@
+/* Глобальные стили и токены — перенос из gaz.dc.decoded.html.
+   Приложение занимает весь вьюпорт Telegram (100vw / 100dvh), без телефонного фрейма. */
+
+:root {
+  /* ─── Токены дизайна · СВЕТЛАЯ тема ─── */
+  color-scheme: light;
+
+  /* Поверхности */
+  --bg: #eceae4; /* фон приложения */
+  --surface: #fff; /* карточки, хедер, таб-бар, кнопки */
+  --surface-2: #f6f5f1; /* вторичная поверхность (профиль, «контакт скрыт») */
+  --surface-strong: #101014; /* тёмные кнопки / тост */
+  --surface-strong-hover: #000;
+
+  /* Текст */
+  --ink: #101014;
+  --ink-90: rgba(16, 16, 20, 0.85);
+  --ink-75: rgba(16, 16, 20, 0.75);
+  --ink-70: rgba(16, 16, 20, 0.7);
+  --ink-62: rgba(16, 16, 20, 0.62);
+  --ink-60: rgba(16, 16, 20, 0.6);
+  --muted: rgba(16, 16, 20, 0.5);
+  --ink-45: rgba(16, 16, 20, 0.45);
+  --ink-42: rgba(16, 16, 20, 0.42);
+  --ink-40: rgba(16, 16, 20, 0.4);
+  --ink-35: rgba(16, 16, 20, 0.35);
+  --ink-30: rgba(16, 16, 20, 0.3);
+  --on-accent: #101014; /* текст на акцентной заливке */
+  --on-strong: #fff; /* текст на тёмной заливке */
+
+  /* Хайрлайны / полупрозрачные заливки (границы, тогглы, паттерны) */
+  --line-16: rgba(16, 16, 20, 0.16);
+  --line-14: rgba(16, 16, 20, 0.14);
+  --line-12: rgba(16, 16, 20, 0.12);
+  --line-10: rgba(16, 16, 20, 0.1);
+  --line-09: rgba(16, 16, 20, 0.09);
+  --line-07: rgba(16, 16, 20, 0.07);
+  --line-06: rgba(16, 16, 20, 0.06);
+  --line-05: rgba(16, 16, 20, 0.05);
+  --line-04: rgba(16, 16, 20, 0.04);
+  --line-03: rgba(16, 16, 20, 0.03);
+  --fill-28: rgba(16, 16, 20, 0.28); /* hover-бордер карточки списка */
+
+  /* Акцент (лаймовый — общий для обеих тем) */
+  --accent: oklch(0.86 0.2 130);
+  --accent-strong: oklch(0.8 0.2 130);
+  --accent-chip-bg: oklch(0.92 0.13 130); /* «горячий» чип */
+  --accent-chip-border: oklch(0.82 0.18 130);
+  --accent-badge: oklch(0.94 0.11 130); /* бейдж совпадений */
+  --danger: oklch(0.55 0.2 25);
+
+  /* Оверлеи */
+  --overlay: rgba(16, 16, 20, 0.4); /* бэкдроп шитов/фильтров */
+  --overlay-strong: rgba(16, 16, 20, 0.5);
+  --shadow-strong: rgba(16, 16, 20, 0.3);
+}
+
+[data-theme='dark'] {
+  /* ─── Токены дизайна · ТЁМНАЯ тема ─── */
+  color-scheme: dark;
+
+  /* Поверхности (не чистый чёрный) */
+  --bg: #0f1013;
+  --surface: #17181c;
+  --surface-2: #1f2126;
+  --surface-strong: #eceae4; /* «тёмные» кнопки становятся светлыми */
+  --surface-strong-hover: #fff;
+
+  /* Текст (светлый, полупрозрачные уровни на светлой базе) */
+  --ink: #f4f4f6;
+  --ink-90: rgba(244, 244, 246, 0.9);
+  --ink-75: rgba(244, 244, 246, 0.78);
+  --ink-70: rgba(244, 244, 246, 0.72);
+  --ink-62: rgba(244, 244, 246, 0.64);
+  --ink-60: rgba(244, 244, 246, 0.62);
+  --muted: rgba(244, 244, 246, 0.52);
+  --ink-45: rgba(244, 244, 246, 0.48);
+  --ink-42: rgba(244, 244, 246, 0.44);
+  --ink-40: rgba(244, 244, 246, 0.42);
+  --ink-35: rgba(244, 244, 246, 0.36);
+  --ink-30: rgba(244, 244, 246, 0.32);
+  --on-accent: #101014; /* акцент лаймовый — тёмный текст читается */
+  --on-strong: #101014; /* на светлой заливке — тёмный текст */
+
+  /* Хайрлайны / заливки — светлые полупрозрачные */
+  --line-16: rgba(255, 255, 255, 0.2);
+  --line-14: rgba(255, 255, 255, 0.18);
+  --line-12: rgba(255, 255, 255, 0.15);
+  --line-10: rgba(255, 255, 255, 0.13);
+  --line-09: rgba(255, 255, 255, 0.11);
+  --line-07: rgba(255, 255, 255, 0.09);
+  --line-06: rgba(255, 255, 255, 0.08);
+  --line-05: rgba(255, 255, 255, 0.06);
+  --line-04: rgba(255, 255, 255, 0.05);
+  --line-03: rgba(255, 255, 255, 0.04);
+  --fill-28: rgba(255, 255, 255, 0.32);
+
+  /* Акцент оставляем лаймовым; вспомогательные — темнее, чтобы чипы не «жгли» */
+  --accent: oklch(0.86 0.2 130);
+  --accent-strong: oklch(0.8 0.2 130);
+  --accent-chip-bg: oklch(0.42 0.11 130);
+  --accent-chip-border: oklch(0.52 0.13 130);
+  --accent-badge: oklch(0.4 0.1 130);
+  --danger: oklch(0.7 0.18 25);
+
+  /* Оверлеи — глубже */
+  --overlay: rgba(0, 0, 0, 0.55);
+  --overlay-strong: rgba(0, 0, 0, 0.62);
+  --shadow-strong: rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  /* Убираем iOS «рамку»/подсветку при тапе по любым кликабельным элементам (не только button) */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Golos Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+}
+
+#root {
+  height: 100dvh;
+  width: 100vw;
+  box-sizing: border-box;
+  /* Отступ под «домашний индикатор»/нижнюю зону в Telegram Mini App */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* iOS не должен подкрашивать текст и авто-детектить телефоны/даты */
+body {
+  -webkit-text-size-adjust: 100%;
+}
+a[href^='tel'],
+a[href^='mailto'] {
+  color: inherit;
+}
+
+/* Ссылки наследуют цвет текста (реальные ссылки задают свой цвет инлайново).
+   Safari/iOS-детекторы (телефоны/даты) красят текст через -webkit-text-fill-color,
+   поэтому color:inherit недостаточно — форсим и fill-color в currentColor. */
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-text-fill-color: currentColor;
+}
+a:hover {
+  color: inherit;
+}
+
+/* Скрываем скроллбары как в эталоне */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+* {
+  scrollbar-width: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  /* iOS WebKit по умолчанию красит текст кнопок в systemBlue — наследуем цвет темы */
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Тач-first приложение: убираем видимый ринг у кнопок и на :focus, и на :focus-visible
+   (мобильные браузеры триггерят focus-visible по тапу). У input/textarea фокус сохраняем. */
+button:focus,
+button:focus-visible {
+  outline: none;
+}
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* Кейфреймы из эталона */
+@keyframes fu {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes up {
+  0% {
+    transform: translateY(4px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(4px);
+    opacity: 0.35;
+  }
+}
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Пульсирующее кольцо активного спикера / live-точки в «Беседке» (дизайн 11a). */
+@keyframes pls {
+  0% {
+    box-shadow: 0 0 0 0 rgba(203, 240, 90, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 13px rgba(203, 240, 90, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(203, 240, 90, 0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Скелетон-шиммер (экран беседки при подключении). */
+@keyframes shimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 150% 0;
+  }
+}
+/* Пульс-свечение «Заряда gaz» на полном заряде */
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 4px oklch(0.86 0.2 130));
+  }
+}
+
+/* Стеклянный holo-перелив: цветной блик медленно едет слева направо поверх
+   полупрозрачной базы (второй слой статичен). Для ненавязчивого призыва. */
+@keyframes holo {
+  0% {
+    background-position: 160% 0, 0 0;
+  }
+  100% {
+    background-position: -160% 0, 0 0;
+  }
+}

@@ -1,0 +1,653 @@
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">gaz — рабочий прототип + варианты (светлая тема, лента как в шортсах, на «ты»)</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Прототип целиком: онбординг 1g, карточка 2b + кнопки 2a, профиль 2c — кликается: онбординг, лента, список с фильтрами, карточка, мэтч, профиль</div>
+<div style="display:flex;gap:22px;align-items:flex-start">
+
+<div style="width:216px;flex:none;padding:18px 16px;background:#fff;border:1px solid rgba(16,16,20,.09);border-radius:18px">
+<div style="font:800 30px/0.9 'Onest',sans-serif;letter-spacing:-.04em">gaz</div>
+<div style="margin-top:6px;font:400 11px/1.4 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Telegram Mini App<br>студенты · парная модель</div>
+<div style="height:1px;background:rgba(16,16,20,.09);margin:14px 0"></div>
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);margin-bottom:8px">Экраны</div>
+<div style="display:flex;flex-direction:column;gap:3px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+<span style="display:contents">
+<sc-if value="{{ n.on }}"><button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:#101014;color:#fff;font:600 12px 'Golos Text',sans-serif"><span style="width:5px;height:5px;border-radius:50%;background:oklch(.86 .2 130);flex:none"></span>{{ n.label }}</button></sc-if>
+<sc-if value="{{ n.off }}"><button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:rgba(16,16,20,.62);font:500 12px 'Golos Text',sans-serif" style-hover="background:rgba(16,16,20,.05);color:#101014"><span style="width:5px;height:5px;border-radius:50%;background:rgba(16,16,20,.16);flex:none"></span>{{ n.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+<div style="height:1px;background:rgba(16,16,20,.09);margin:14px 0"></div>
+<div style="font:400 10.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Лайкни Тимура, Дашу или Кая — прилетит взаимно. У Марка нет прямой ссылки в Telegram.</div>
+</div>
+
+<div class="dv-card" style="width:390px;height:844px;position:relative;background:#fff;border-radius:40px;overflow:hidden;box-shadow:0 26px 70px rgba(16,16,20,.2),0 0 0 1px rgba(16,16,20,.1);display:flex;flex-direction:column">
+
+<sc-if value="{{ notOnb }}">
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:600 13.5px 'Golos Text',sans-serif;letter-spacing:-.01em">
+<span>9:41</span>
+<div style="display:flex;align-items:flex-end;gap:6px">
+<div style="display:flex;align-items:flex-end;gap:2px"><span style="width:3px;height:5px;background:#101014;border-radius:1px"></span><span style="width:3px;height:7px;background:#101014;border-radius:1px"></span><span style="width:3px;height:9px;background:#101014;border-radius:1px"></span><span style="width:3px;height:11px;background:rgba(16,16,20,.25);border-radius:1px"></span></div>
+<span style="width:22px;height:11px;border:1.5px solid rgba(16,16,20,.4);border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;inset:1.5px;width:12px;background:#101014;border-radius:1.5px"></span></span>
+</div>
+</div>
+<div style="height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;border-bottom:1px solid rgba(16,16,20,.07)">
+<div style="display:flex;align-items:center;gap:10px;min-width:0">
+<sc-if value="{{ showBack }}"><button onClick="{{ back }}" style="width:30px;height:30px;flex:none;border:0;background:rgba(16,16,20,.06);border-radius:9px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button></sc-if>
+<div style="font:800 21px/1 'Onest',sans-serif;letter-spacing:-.045em">gaz</div>
+<div style="font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ headerNote }}</div>
+</div>
+<div style="display:flex;gap:6px;flex:none">
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(16,16,20,.06)"><svg viewBox="0 0 24 24" width="16" height="16" fill="rgba(16,16,20,.5)" stroke="none" style="display:block;flex:none"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></span>
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(16,16,20,.06)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ isOnb }}">
+<div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#101014;color:#fff;font:600 13.5px 'Golos Text',sans-serif;letter-spacing:-.01em">
+<span>9:41</span>
+<div style="display:flex;align-items:flex-end;gap:6px">
+<div style="display:flex;align-items:flex-end;gap:2px"><span style="width:3px;height:5px;background:#fff;border-radius:1px"></span><span style="width:3px;height:7px;background:#fff;border-radius:1px"></span><span style="width:3px;height:9px;background:#fff;border-radius:1px"></span><span style="width:3px;height:11px;background:rgba(255,255,255,.3);border-radius:1px"></span></div>
+<span style="width:22px;height:11px;border:1.5px solid rgba(255,255,255,.45);border-radius:3px;position:relative;display:inline-block"><span style="position:absolute;inset:1.5px;width:12px;background:#fff;border-radius:1.5px"></span></span>
+</div>
+</div>
+<div style="height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 20px;background:#101014;color:#fff">
+<div style="display:flex;align-items:center;gap:10px;min-width:0">
+<sc-if value="{{ showBack }}"><button onClick="{{ back }}" style="width:30px;height:30px;flex:none;border:0;background:rgba(255,255,255,.12);border-radius:9px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M14.5 5.5L8 12l6.5 6.5"></path></svg></button></sc-if>
+<div style="font:800 21px/1 'Onest',sans-serif;letter-spacing:-.045em">gaz</div>
+</div>
+<div style="display:flex;gap:6px;flex:none">
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" width="16" height="16" fill="rgba(255,255,255,.6)" stroke="none" style="display:block;flex:none"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></span>
+<span style="width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.12)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(255,255,255,.6)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></span>
+</div>
+</div>
+</sc-if>
+
+<div style="flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:0">
+
+<sc-if value="{{ isOnb }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;background:#101014;color:#fff">
+<div style="flex:none;display:flex;gap:4px;padding:16px 22px 6px">
+<sc-for list="{{ segs }}" as="s" hint-placeholder-count="9">
+<span style="display:contents">
+<sc-if value="{{ s.on }}"><span style="flex:1;height:3px;border-radius:2px;background:oklch(.86 .2 130)"></span></sc-if>
+<sc-if value="{{ s.off }}"><span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.2)"></span></sc-if>
+</span>
+</sc-for>
+</div>
+<div style="flex:1;overflow-y:auto;padding:16px 22px 8px;min-height:0">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)">{{ onbKicker }}</div>
+<div style="margin-top:12px;font:800 38px/0.98 'Onest',sans-serif;letter-spacing:-.05em;text-wrap:pretty">{{ onbTitle }}</div>
+<sc-if value="{{ onbSub }}"><div style="margin-top:12px;font:400 14px/1.45 'Golos Text',sans-serif;color:rgba(255,255,255,.5);text-wrap:pretty">{{ onbSub }}</div></sc-if>
+
+<sc-if value="{{ isS0 }}">
+<div style="margin-top:24px;position:relative">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ teaser }}" as="t" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:17px;background:rgba(255,255,255,.06);opacity:{{ t.fade }}">
+<div style="width:38px;height:38px;flex:none;border-radius:13px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 3px,rgba(255,255,255,.06) 3px 7px);display:grid;place-items:center;font:700 15px 'Onest',sans-serif;color:rgba(255,255,255,.55)">{{ t.initial }}</div>
+<div style="min-width:0">
+<div style="font:600 14px/1.2 'Golos Text',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.who }}</div>
+<div style="margin-top:3px;font:500 12px 'Golos Text',sans-serif;color:oklch(.86 .2 130);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.deal }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="margin-top:16px;font:500 12.5px/1.5 'Golos Text',sans-serif;color:rgba(255,255,255,.58)">Полторы минуты, восемь коротких шагов. Аватар и имя подтянутся из Telegram.</div>
+</sc-if>
+
+<sc-if value="{{ hasSearch }}">
+<div style="margin-top:20px">
+<input value="{{ dictQuery }}" onChange="{{ setDictQuery }}" placeholder="Поиск по списку" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:46px;font:400 15px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</div>
+</sc-if>
+
+<sc-if value="{{ hasRows }}">
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<span style="display:contents">
+<sc-if value="{{ r.on }}"><button onClick="{{ r.pick }}" style="min-height:50px;padding:13px 18px;border:0;border-radius:16px;background:oklch(.86 .2 130);color:#101014;font:700 15px 'Golos Text',sans-serif;flex:none">{{ r.label }}</button></sc-if>
+<sc-if value="{{ r.off }}"><button onClick="{{ r.pick }}" style="min-height:50px;padding:13px 18px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:transparent;color:#fff;font:500 15px 'Golos Text',sans-serif;flex:none" style-hover="border-color:#fff">{{ r.label }}</button></sc-if>
+</span>
+</sc-for>
+<sc-if value="{{ rowsEmpty }}"><div style="padding:16px 2px;font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(255,255,255,.45)">Ничего не нашлось. Свой вариант вписать нельзя — списки закрытые, но админы их пополняют.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS4 }}">
+<div style="margin-top:22px;display:flex;gap:14px;align-items:center;padding:16px;background:rgba(255,255,255,.06);border-radius:18px">
+<div style="width:64px;height:64px;flex:none;border-radius:20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 3px,rgba(255,255,255,.05) 3px 7px);display:grid;place-items:center;font:700 22px 'Onest',sans-serif;color:rgba(255,255,255,.5)">К</div>
+<div style="font:400 12px/1.45 'Golos Text',sans-serif;color:rgba(255,255,255,.5)">Аватар подтянулся из Telegram.<br>Загружать фото тут не нужно.</div>
+</div>
+<div style="margin-top:16px">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;margin-bottom:8px">Имя</div>
+<input value="{{ me.name }}" onChange="{{ setName }}" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:52px;font:500 16px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</div>
+</sc-if>
+
+<sc-if value="{{ hasChips }}">
+<div style="margin-top:22px;display:flex;flex-direction:column;gap:22px">
+<sc-for list="{{ chipGroups }}" as="g" hint-placeholder-count="2">
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">{{ g.title }}</div>
+<div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">{{ g.hint }}</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ g.chips }}" as="c" hint-placeholder-count="7">
+<span style="display:contents">
+<sc-if value="{{ c.on }}"><button onClick="{{ c.toggle }}" style="min-height:42px;padding:11px 15px;border:0;border-radius:14px;background:oklch(.86 .2 130);color:#101014;font:700 14px 'Golos Text',sans-serif;flex:none">{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.off }}"><button onClick="{{ c.toggle }}" style="min-height:42px;padding:11px 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:transparent;color:rgba(255,255,255,.8);font:500 14px 'Golos Text',sans-serif;flex:none" style-hover="border-color:#fff;color:#fff">{{ c.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS7 }}">
+<div style="margin-top:20px;display:flex;flex-direction:column;gap:16px">
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">О себе</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">{{ aboutCount }}</div></div>
+<textarea value="{{ me.about }}" onChange="{{ setAbout }}" placeholder="Пара строк по-человечески: чем горишь, что делаешь, зачем ты здесь" style="width:100%;height:112px;padding:13px 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font:400 14.5px/1.45 'Golos Text',sans-serif;resize:none;outline:none" style-focus="border-color:oklch(.86 .2 130)"></textarea>
+</div>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">Над чем работаю</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">опц. · {{ workCount }}</div></div>
+<input value="{{ me.working }}" onChange="{{ setWorking }}" placeholder="Например: пилю бота для расписания" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:48px;font:400 14.5px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</div>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap">Ссылки</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(255,255,255,.4);white-space:nowrap">опц. · до 3</div></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ linkFields }}" as="l" hint-placeholder-count="1">
+<input value="{{ l.value }}" onChange="{{ l.set }}" placeholder="{{ l.ph }}" style="width:100%;padding:0 15px;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;outline:none;height:46px;font:400 14px 'Golos Text',sans-serif" style-focus="border-color:oklch(.86 .2 130)">
+</sc-for>
+<sc-if value="{{ canAddLink }}"><button onClick="{{ addLink }}" style="align-self:flex-start;min-height:40px;padding:10px 14px;border:1px dashed rgba(255,255,255,.25);border-radius:13px;background:transparent;font:500 13px 'Golos Text',sans-serif;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 5.5v13M5.5 12h13"></path></svg>ещё ссылка</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isS8 }}">
+<div style="margin-top:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
+<div style="width:96px;height:96px;border-radius:32px;background:oklch(.86 .2 130);color:#101014;display:grid;place-items:center;font:700 40px 'Onest',sans-serif;animation:pop .45s ease-out both"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12.5l5.5 5.5L20 6.5"></path></svg></div>
+<div style="font:400 14px/1.5 'Golos Text',sans-serif;color:rgba(255,255,255,.55);max-width:280px">Каталог открыт целиком — никаких лимитов и очередей. Можно листать всех прямо сейчас.</div>
+<div style="width:100%;padding:16px;background:rgba(255,255,255,.06);border-radius:18px;text-align:left">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);white-space:nowrap;margin-bottom:8px">Твоя пара</div>
+<div style="font:500 13.5px/1.5 'Golos Text',sans-serif">Ищу: <span style="font-weight:700;color:oklch(.86 .2 130)">{{ meSeekLine }}</span></div>
+<div style="font:500 13.5px/1.5 'Golos Text',sans-serif">Могу: <span style="font-weight:700;color:oklch(.86 .2 130)">{{ meOfferLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="flex:none;padding:14px 22px 20px;display:flex;gap:10px;align-items:center;background:#101014">
+<sc-if value="{{ canGoBack }}"><button onClick="{{ back }}" style="height:54px;padding:0 20px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:17px;background:transparent;font:600 15px 'Golos Text',sans-serif;color:#fff;white-space:nowrap" style-hover="border-color:#fff">Назад</button></sc-if>
+<sc-if value="{{ canNext }}"><button onClick="{{ next }}" style="flex:1;height:54px;border:0;border-radius:17px;background:oklch(.86 .2 130);color:#101014;font:700 16px 'Golos Text',sans-serif;letter-spacing:-.01em;white-space:nowrap" style-hover="background:oklch(.8 .2 130)">{{ nextLabel }}</button></sc-if>
+<sc-if value="{{ cantNext }}"><button style="flex:1;height:54px;border:0;border-radius:17px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.4);font:700 16px 'Golos Text',sans-serif;cursor:not-allowed;white-space:nowrap">{{ blockedLabel }}</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCat }}">
+<div style="flex:none;padding:12px 20px 10px;display:flex;gap:8px;align-items:center">
+<div style="display:flex;padding:3px;background:rgba(16,16,20,.06);border-radius:13px;flex:1">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<span style="display:contents">
+<sc-if value="{{ m.on }}"><button onClick="{{ m.go }}" style="flex:1;height:38px;border:0;border-radius:10px;background:#fff;color:#101014;font:600 13.5px 'Golos Text',sans-serif;box-shadow:0 1px 3px rgba(16,16,20,.12)">{{ m.label }}</button></sc-if>
+<sc-if value="{{ m.off }}"><button onClick="{{ m.go }}" style="flex:1;height:38px;border:0;border-radius:10px;background:transparent;color:rgba(16,16,20,.5);font:500 13.5px 'Golos Text',sans-serif">{{ m.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+<sc-if value="{{ isList }}">
+<button onClick="{{ openFilters }}" style="height:44px;padding:0 14px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:13px;background:#fff;font:600 13.5px 'Golos Text',sans-serif;display:flex;align-items:center;gap:7px" style-hover="border-color:#101014">Фильтры<sc-if value="{{ hasFilters }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:7px;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11px 'Golos Text',sans-serif">{{ filterCount }}</span></sc-if></button>
+</sc-if>
+</div>
+
+<sc-if value="{{ isFeed }}">
+<div style="flex:1;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;min-height:0">
+<sc-for list="{{ feed }}" as="p" hint-placeholder-count="2">
+<div style="min-height:100%;scroll-snap-align:start;padding:6px 22px 12px;display:flex;flex-direction:column;position:relative">
+<div style="display:flex;gap:14px;align-items:center">
+<div style="width:56px;height:56px;flex:none;border-radius:18px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 20px 'Onest',sans-serif;color:rgba(16,16,20,.45)">{{ p.initial }}</div>
+<div style="min-width:0;overflow:hidden">
+<div style="font:800 30px/1 'Onest',sans-serif;letter-spacing:-.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</div>
+<div style="margin-top:6px;font:500 12.5px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.meta }} · {{ p.courseLabel }}</div>
+</div>
+</div>
+<sc-if value="{{ p.hasMatch }}">
+<div style="margin-top:14px;display:flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 11px;border-radius:11px;background:oklch(.94 .11 130)">
+<span style="font:700 10.5px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:none">{{ p.matchLabel }}</span>
+<span style="font:500 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.matchPair }}</span>
+</div>
+</sc-if>
+<div style="margin-top:18px;flex:none;font:400 15.5px/1.55 'Golos Text',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ p.about }}</div>
+<div style="margin-top:20px">
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Ищет</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><sc-for list="{{ p.seekHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130);white-space:nowrap">{{ t }}</span></sc-for>
+<sc-for list="{{ p.seekCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55);white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Может</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><sc-for list="{{ p.offerHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -8px 0 oklch(.9 .16 130);white-space:nowrap">{{ t }}</span></sc-for>
+<sc-for list="{{ p.offerCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55);white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 4.5L7.5 19.5M16.5 4.5l-2 15M4.5 9.5h15M3.5 14.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Темы</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ p.topicsLine }}</span></div>
+</div>
+</div>
+<sc-if value="{{ p.hasNow }}">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.1);border-bottom:1px solid rgba(16,16,20,.1)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Сейчас</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 14px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ p.nowLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+<button onClick="{{ p.open }}" style="margin-top:8px;align-self:flex-start;display:flex;align-items:center;gap:5px;border:0;background:transparent;padding:4px 0;font:700 13.5px 'Golos Text',sans-serif;color:#101014" style-hover="opacity:.6">Читать дальше<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></button>
+<div style="flex:1"></div>
+<div style="display:flex;gap:9px;align-items:center">
+<sc-if value="{{ p.hasTg }}"><button onClick="{{ p.write }}" style="flex:1;height:56px;border:0;border-radius:18px;background:#101014;color:#fff;font:700 15.5px 'Golos Text',sans-serif;white-space:nowrap" style-hover="background:#000">Написать в Telegram</button></sc-if>
+<sc-if value="{{ p.noTg }}"><button onClick="{{ p.like }}" style="flex:1;height:56px;border:1px solid rgba(16,16,20,.14);border-radius:18px;background:#f6f5f1;color:#101014;font:600 13.5px/1.25 'Golos Text',sans-serif;padding:0 14px">Прямой ссылки нет — лайкни, ответит сам</button></sc-if>
+<button onClick="{{ p.skip }}" style="width:56px;height:56px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:18px;background:#fff;display:grid;place-items:center" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+<sc-if value="{{ p.hasTg }}"><button onClick="{{ p.like }}" style="width:56px;height:56px;flex:none;border:0;border-radius:18px;background:oklch(.86 .2 130);display:grid;place-items:center" style-hover="background:oklch(.8 .2 130)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{ p.isFirst }}">
+<div style="position:absolute;right:22px;bottom:88px;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none">
+<span style="animation:up 1.6s ease-in-out infinite;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="rgba(16,16,20,.35)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 14.5L12 8l6.5 6.5"></path></svg></span>
+<span style="font:600 9.5px 'Golos Text',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(16,16,20,.3)">листай</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ feedEmpty }}">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:0 40px">
+<div style="width:76px;height:76px;border-radius:26px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.09) 0 3px,rgba(16,16,20,.03) 3px 7px)"></div>
+<div style="font:700 22px/1.1 'Onest',sans-serif;letter-spacing:-.03em">Ты пролистал всех</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Новые появятся сами. Или загляни в список — там видно всех, включая пропущенных.</div>
+<button onClick="{{ resetSkipped }}" style="min-height:46px;padding:0 18px;border:1px solid rgba(16,16,20,.14);border-radius:14px;background:#fff;font:600 14px 'Golos Text',sans-serif">Вернуть пропущенных</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}">
+<div style="flex:none;padding:0 20px 10px">
+<input value="{{ q }}" onChange="{{ setQ }}" placeholder="Имя или слово из «о себе»" style="width:100%;height:46px;padding:0 14px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14.5px 'Golos Text',sans-serif;outline:none" style-focus="border-color:#101014">
+</div>
+<div style="flex:1;overflow-y:auto;padding:0 20px 16px;min-height:0;display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{ list }}" as="p" hint-placeholder-count="5">
+<div style="display:flex;flex:none;border:1px solid rgba(16,16,20,.1);border-radius:18px;overflow:hidden;background:#fff" style-hover="border-color:rgba(16,16,20,.28)">
+<button onClick="{{ p.open }}" style="width:130px;flex:none;padding:14px 12px;background:#f6f5f1;border:0;text-align:left;display:flex;flex-direction:column;gap:9px;cursor:pointer" style-hover="background:rgba(16,16,20,.09)">
+<div style="width:40px;height:40px;flex:none;border-radius:13px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.12) 0 3px,rgba(16,16,20,.04) 3px 7px);display:grid;place-items:center;font:700 15px 'Onest',sans-serif;color:rgba(16,16,20,.45)">{{ p.initial }}</div>
+<div style="min-width:0">
+<div style="display:flex;align-items:center;gap:6px">
+<span style="font:700 16px/1.05 'Onest',sans-serif;letter-spacing:-.035em">{{ p.name }}</span>
+<sc-if value="{{ p.hasMatch }}"><span style="min-width:18px;height:18px;padding:0 5px;flex:none;border-radius:6px;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 10.5px 'Golos Text',sans-serif">{{ p.matchCount }}</span></sc-if>
+</div>
+<div style="margin-top:4px;font:500 11px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">{{ p.uniCourse }}</div>
+</div>
+</button>
+<div style="flex:1;padding:14px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif;min-width:0"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg>
+<sc-for list="{{ p.seekTopHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130)">{{ t }}</span></sc-for>
+<sc-for list="{{ p.seekTopCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55)">{{ t }}</span></sc-for>
+</div>
+<div style="display:flex;gap:8px;align-items:center;font:500 12.5px 'Golos Text',sans-serif;min-width:0"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg>
+<sc-for list="{{ p.offerTopHot }}" as="t" hint-placeholder-count="1"><span style="font-weight:700;box-shadow:inset 0 -7px 0 oklch(.9 .16 130)">{{ t }}</span></sc-for>
+<sc-for list="{{ p.offerTopCold }}" as="t" hint-placeholder-count="1"><span style="color:rgba(16,16,20,.55)">{{ t }}</span></sc-for>
+</div>
+</div>
+<div style="display:flex;gap:7px">
+<sc-if value="{{ p.hasTg }}"><button onClick="{{ p.write }}" style="flex:1;height:38px;border:0;border-radius:12px;background:#101014;color:#fff;font:700 12px 'Golos Text',sans-serif;white-space:nowrap" style-hover="background:#000">В Telegram</button></sc-if>
+<sc-if value="{{ p.noTg }}"><button onClick="{{ p.open }}" style="flex:1;height:38px;border:1px solid rgba(16,16,20,.14);border-radius:12px;background:#f6f5f1;font:600 11.5px 'Golos Text',sans-serif;white-space:nowrap">Контакт скрыт</button></sc-if>
+<button onClick="{{ p.open }}" style="width:38px;height:38px;flex:none;border:1px solid rgba(16,16,20,.12);border-radius:12px;background:#fff;display:grid;place-items:center" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.4)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 20s-7-4.3-7-9.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7 3.4C19 15.7 12 20 12 20Z"></path></svg></button>
+</div>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ listEmpty }}">
+<div style="margin-top:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:0 26px">
+<div style="font:700 21px/1.1 'Onest',sans-serif;letter-spacing:-.03em">Под такой фильтр никого</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Сними пару условий — скорее всего, мешает курс или кампус.</div>
+<button onClick="{{ resetFilters }}" style="min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#101014;color:#fff;font:600 14px 'Golos Text',sans-serif">Сбросить фильтры</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isProf }}">
+<div style="flex:1;overflow-y:auto;padding:18px 20px 22px;min-height:0;background:#f6f5f1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+<div style="font:800 26px/1 'Onest',sans-serif;letter-spacing:-.045em">Мой профиль</div>
+<sc-if value="{{ notHidden }}"><span style="padding:5px 9px;border-radius:8px;background:oklch(.86 .2 130);font:700 10px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">В каталоге</span></sc-if>
+<sc-if value="{{ hidden }}"><span style="padding:5px 9px;border-radius:8px;background:rgba(16,16,20,.1);color:rgba(16,16,20,.6);font:700 10px 'Golos Text',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap">Скрыт</span></sc-if>
+</div>
+
+<div style="padding:18px;background:#fff;border-radius:22px;display:flex;flex-direction:column">
+<div style="display:flex;gap:13px;align-items:center">
+<div style="width:52px;height:52px;flex:none;border-radius:17px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.1) 0 3px,rgba(16,16,20,.03) 3px 7px);display:grid;place-items:center;font:700 19px 'Onest',sans-serif;color:rgba(16,16,20,.45)">{{ meCard.initial }}</div>
+<div style="min-width:0">
+<div style="font:800 24px/1 'Onest',sans-serif;letter-spacing:-.045em">{{ meCard.name }}</div>
+<div style="margin-top:5px;font:500 12px/1.3 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ meCard.meta }} · {{ meCard.courseLabel }}</div>
+</div>
+</div>
+<div style="margin-top:16px;font:400 14px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.85);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ meCard.about }}</div>
+<div style="margin-top:16px;display:flex;flex-direction:column">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="11" cy="11" r="6"></circle><path d="M15.4 15.4L21 21"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Ищу</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><sc-for list="{{ meCard.seek }}" as="t" hint-placeholder-count="2"><span style="white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 15.5V4.5M7 9.5L12 4.5l5 5"></path><path d="M4.5 19.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Могу</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><sc-for list="{{ meCard.offer }}" as="t" hint-placeholder-count="2"><span style="white-space:nowrap">{{ t }}</span></sc-for></div>
+</div>
+</div>
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 4.5L7.5 19.5M16.5 4.5l-2 15M4.5 9.5h15M3.5 14.5h15"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Темы</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ meCard.topicsLine }}</span></div>
+</div>
+</div>
+<sc-if value="{{ meHasAch }}">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M8 4.5h8v4a4 4 0 0 1-8 0v-4M8 6H5.5v1.6A2.4 2.4 0 0 0 8 10M16 6h2.5v1.6A2.4 2.4 0 0 1 16 10M12 12.5v3.5M8.5 19.5h7"></path></svg></div>
+<div style="min-width:0;flex:1">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Достижения</div>
+<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ meAch }}" as="a" hint-placeholder-count="3">
+<span style="display:contents">
+<sc-if value="{{ a.tappable }}"><button onClick="{{ a.toggle }}" style="display:flex;align-items:center;gap:7px;flex:none;max-width:100%;min-width:0;min-height:34px;padding:7px 11px;border:0;border-radius:11px;background:rgba(16,16,20,.05);font:600 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.78);text-align:left" style-hover="background:rgba(16,16,20,.1)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="{{ a.d }}"></path></svg><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.title }}</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></button></sc-if>
+<sc-if value="{{ a.plain }}"><span style="display:flex;align-items:center;gap:7px;flex:none;max-width:100%;min-width:0;min-height:34px;padding:7px 11px;border-radius:11px;background:rgba(16,16,20,.05);font:600 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.78)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="{{ a.d }}"></path></svg><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.title }}</span></span></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ meCard.hasNow }}">
+<div style="display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(16,16,20,.09)">
+<div style="width:24px;height:24px;flex:none;margin-top:1px;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="rgba(16,16,20,.62)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg></div>
+<div style="min-width:0">
+<div style="font:700 12.5px/1 'Golos Text',sans-serif;color:#101014;white-space:nowrap">Сейчас</div>
+<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;font:500 13.5px/1.5 'Golos Text',sans-serif"><span style="color:rgba(16,16,20,.7)">{{ meCard.nowLine }}</span></div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="background:#fff;border-radius:20px;padding:6px;display:flex;flex-direction:column">
+<button onClick="{{ goEdit }}" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 14px;border:0;background:transparent;border-radius:15px;font:600 14.5px 'Golos Text',sans-serif;text-align:left" style-hover="background:rgba(16,16,20,.04)">Редактировать профиль<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span></button>
+<div style="height:1px;background:rgba(16,16,20,.07);margin:0 14px"></div>
+<button onClick="{{ toggleHidden }}" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 14px;border:0;background:transparent;border-radius:15px;font:600 14.5px 'Golos Text',sans-serif;text-align:left" style-hover="background:rgba(16,16,20,.04)">Скрыть из каталога
+<sc-if value="{{ hidden }}"><span style="width:42px;height:24px;border-radius:12px;background:oklch(.86 .2 130);position:relative;display:inline-block;flex:none"><span style="position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,16,20,.25)"></span></span></sc-if>
+<sc-if value="{{ notHidden }}"><span style="width:42px;height:24px;border-radius:12px;background:rgba(16,16,20,.12);position:relative;display:inline-block;flex:none"><span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(16,16,20,.25)"></span></span></sc-if>
+</button>
+<div style="height:1px;background:rgba(16,16,20,.07);margin:0 14px"></div>
+<button onClick="{{ deleteProfile }}" style="display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 14px;border:0;background:transparent;border-radius:15px;font:600 14.5px 'Golos Text',sans-serif;color:oklch(.55 .2 25);text-align:left" style-hover="background:rgba(16,16,20,.04)">Удалить профиль<span style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span></button>
+</div>
+
+<div style="font:400 11.5px/1.6 'Golos Text',sans-serif;color:rgba(16,16,20,.45)">Скрытый профиль исчезает из каталога, но данные остаются. Удаление вернёт в онбординг.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEdit }}">
+<div style="flex:1;overflow-y:auto;padding:16px 20px 8px;min-height:0">
+<div style="font:700 24px/1.05 'Onest',sans-serif;letter-spacing:-.035em">Профиль</div>
+<div style="margin-top:6px;font:400 13px/1.45 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Вуз, направление, курс и теги — только выбором из списка. Свободный текст — имя, «о себе», «над чем работаю» и ссылки.</div>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ editRows }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.go }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:58px;padding:12px 15px;border:1px solid rgba(16,16,20,.1);border-radius:16px;background:#fff" style-hover="border-color:#101014">
+<span style="min-width:0"><span style="display:block;font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);white-space:nowrap">{{ r.label }}</span><span style="display:block;margin-top:5px;font:500 14px/1.3 'Golos Text',sans-serif">{{ r.value }}</span></span>
+<span style="flex:none;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(16,16,20,.3)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M9.5 5.5L16 12l-6.5 6.5"></path></svg></span>
+</button>
+</sc-for>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);white-space:nowrap">О себе</div><div style="font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.4);white-space:nowrap">{{ aboutCount }}</div></div>
+<textarea value="{{ me.about }}" onChange="{{ setAbout }}" style="width:100%;height:104px;padding:13px 15px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14.5px/1.45 'Golos Text',sans-serif;resize:none;outline:none" style-focus="border-color:#101014"></textarea>
+</div>
+<div>
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);margin-bottom:8px">Над чем работаю</div>
+<input value="{{ me.working }}" onChange="{{ setWorking }}" style="width:100%;height:48px;padding:0 15px;border:1px solid rgba(16,16,20,.12);border-radius:14px;font:400 14.5px 'Golos Text',sans-serif;outline:none" style-focus="border-color:#101014">
+</div>
+<div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px">
+<div style="font:600 9.5px/1 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(16,16,20,.4);white-space:nowrap">Достижения</div>
+<div style="font:500 11px 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap">{{ achCount }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<sc-for list="{{ achRows }}" as="a" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid rgba(16,16,20,.1);border-radius:15px;background:#fff">
+<div style="width:34px;height:34px;flex:none;border-radius:11px;background:#f6f5f1;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="{{ a.d }}"></path></svg></div>
+<button onClick="{{ a.edit }}" style="flex:1;min-width:0;border:0;background:transparent;padding:0;text-align:left">
+<div style="font:600 13.5px/1.25 'Golos Text',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.title }}</div>
+<div style="margin-top:3px;font:400 11px/1.35 'Golos Text',sans-serif;color:rgba(16,16,20,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.descLine }}</div>
+</button>
+<div style="display:flex;gap:3px;flex:none">
+<sc-if value="{{ a.canUp }}"><button onClick="{{ a.up }}" style="width:30px;height:30px;border:0;border-radius:9px;background:rgba(16,16,20,.06);display:grid;place-items:center" style-hover="background:rgba(16,16,20,.12)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 14.5L12 8l6.5 6.5"></path></svg></button></sc-if>
+<sc-if value="{{ a.noUp }}"><span style="width:30px;height:30px;border-radius:9px;background:rgba(16,16,20,.03);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.2)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 14.5L12 8l6.5 6.5"></path></svg></span></sc-if>
+<sc-if value="{{ a.canDown }}"><button onClick="{{ a.down }}" style="width:30px;height:30px;border:0;border-radius:9px;background:rgba(16,16,20,.06);display:grid;place-items:center" style-hover="background:rgba(16,16,20,.12)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 9.5L12 16l6.5-6.5"></path></svg></button></sc-if>
+<sc-if value="{{ a.noDown }}"><span style="width:30px;height:30px;border-radius:9px;background:rgba(16,16,20,.03);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.2)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 9.5L12 16l6.5-6.5"></path></svg></span></sc-if>
+<button onClick="{{ a.remove }}" style="width:30px;height:30px;border:0;border-radius:9px;background:rgba(16,16,20,.06);display:grid;place-items:center" style-hover="background:rgba(16,16,20,.12)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="oklch(.55 .2 25)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M5.5 7.5h13M9.5 7.5v-2h5v2M7 7.5l.8 12h8.4l.8-12"></path></svg></button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ achEmpty }}">
+<div style="padding:16px 14px;border:1px dashed rgba(16,16,20,.18);border-radius:15px;background:#fbfaf7;font:400 13px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.6);text-wrap:pretty">Пока пусто. Достижение — это то, что ты сам считаешь достижением: победа, проект, разряд, публикация.</div>
+</sc-if>
+<sc-if value="{{ achCanAdd }}">
+<button onClick="{{ addAch }}" style="align-self:flex-start;min-height:44px;padding:11px 15px;border:1px dashed rgba(16,16,20,.22);border-radius:14px;background:transparent;font:600 13.5px 'Golos Text',sans-serif;color:#101014;display:flex;align-items:center;gap:8px;white-space:nowrap" style-hover="border-color:#101014;background:#f6f5f1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 5.5v13M5.5 12h13"></path></svg>Добавить достижение</button>
+</sc-if>
+<sc-if value="{{ achFull }}">
+<div style="font:500 11.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.55)">Максимум 10. Удали одно, чтобы добавить новое.</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+<div style="flex:none;padding:12px 20px 18px;border-top:1px solid rgba(16,16,20,.07);display:flex;gap:10px">
+<button onClick="{{ goProfile }}" style="flex:1;height:52px;border:0;border-radius:16px;background:#101014;color:#fff;font:700 16px 'Golos Text',sans-serif">Сохранить</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isActs }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="flex:none;padding:12px 20px 2px">
+<div style="display:flex;padding:3px;background:rgba(16,16,20,.06);border-radius:13px">
+<sc-for list="{{ actTabs }}" as="t" hint-placeholder-count="2">
+<span style="display:contents">
+<sc-if value="{{ t.on }}"><button onClick="{{ t.go }}" style="flex:1;height:38px;border:0;border-radius:10px;background:#fff;color:#101014;font:700 13.5px 'Golos Text',sans-serif;box-shadow:0 1px 3px rgba(16,16,20,.12)">{{ t.label }}</button></sc-if>
+<sc-if value="{{ t.off }}"><button onClick="{{ t.go }}" style="flex:1;height:38px;border:0;border-radius:10px;background:transparent;color:rgba(16,16,20,.5);font:500 13.5px 'Golos Text',sans-serif">{{ t.label }}</button></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ isEvents }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="flex:none;padding:12px 20px 10px;display:flex;gap:7px;overflow-x:auto">
+<sc-for list="{{ actChips }}" as="c" hint-placeholder-count="6">
+<span style="display:contents">
+<sc-if value="{{ c.on }}"><button onClick="{{ c.go }}" style="flex:none;min-height:38px;padding:9px 14px;border:0;border-radius:12px;background:#101014;color:#fff;font:700 13px 'Golos Text',sans-serif;white-space:nowrap">{{ c.label }}</button></sc-if>
+<sc-if value="{{ c.off }}"><button onClick="{{ c.go }}" style="flex:none;min-height:38px;padding:9px 14px;border:1px solid rgba(16,16,20,.12);border-radius:12px;background:#fff;color:rgba(16,16,20,.7);font:500 13px 'Golos Text',sans-serif;white-space:nowrap" style-hover="border-color:#101014;color:#101014">{{ c.label }}</button></sc-if>
+</span>
+</sc-for>
+<span style="flex:none;width:1px;background:rgba(16,16,20,.12);margin:2px 3px"></span>
+<sc-if value="{{ uniOn }}"><button onClick="{{ toggleUni }}" style="flex:none;min-height:38px;padding:9px 13px;border:0;border-radius:12px;background:oklch(.86 .2 130);color:#101014;font:700 13px 'Golos Text',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12.5l5.5 5.5L20 6.5"></path></svg>Мой вуз</button></sc-if>
+<sc-if value="{{ uniOff }}"><button onClick="{{ toggleUni }}" style="flex:none;min-height:38px;padding:9px 13px;border:1px dashed rgba(16,16,20,.22);border-radius:12px;background:#fff;color:rgba(16,16,20,.6);font:500 13px 'Golos Text',sans-serif;white-space:nowrap">Мой вуз</button></sc-if>
+</div>
+
+<div style="flex:1;overflow-y:auto;padding:4px 20px 84px;min-height:0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ acts }}" as="a" hint-placeholder-count="3">
+<div style="flex:none;border:1px solid rgba(16,16,20,.1);border-radius:20px;overflow:hidden;background:#fff" style-hover="border-color:rgba(16,16,20,.26)">
+<button onClick="{{ a.open }}" style="display:block;width:100%;border:0;padding:0;background:transparent;text-align:left;cursor:pointer">
+<div style="padding:14px 14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;background:#f6f5f1;font:700 11.5px 'Golos Text',sans-serif;white-space:nowrap">
+<span style="display:grid;place-items:center">
+<sc-if value="{{ a.isSport }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="8"></circle><path d="M12 4c2.6 2.2 3.6 5 3.6 8s-1 5.8-3.6 8M4.4 9.5c2.4 1.2 5 1.7 7.6 1.7s5.2-.5 7.6-1.7"></path></svg></sc-if>
+<sc-if value="{{ a.isStudy }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 5.5A2 2 0 0 1 6.5 4H19v14H6.5a2 2 0 0 0-2 2V5.5Z"></path><path d="M9 8.5h6"></path></svg></sc-if>
+<sc-if value="{{ a.isParty }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6 4.5h12l-5 6.5v6.5M8.5 20.5h7"></path></svg></sc-if>
+<sc-if value="{{ a.isCulture }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"></rect><circle cx="9.5" cy="9.5" r="1.1"></circle><circle cx="14.5" cy="14.5" r="1.1"></circle></svg></sc-if>
+<sc-if value="{{ a.isOther }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 4.5v4M12 15.5v4M4.5 12h4M15.5 12h4M7 7l2.4 2.4M14.6 14.6L17 17M17 7l-2.4 2.4M9.4 14.6L7 17"></path></svg></sc-if>
+</span>
+{{ a.catLabel }}
+</span>
+<span style="display:flex;align-items:center;gap:6px;font:600 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.7);white-space:nowrap"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg>{{ a.when }}</span>
+</div>
+<div style="padding:12px 14px 0">
+<div style="font:700 18px/1.2 'Onest',sans-serif;letter-spacing:-.03em;text-wrap:pretty">{{ a.title }}</div>
+<div style="margin-top:7px;display:flex;gap:7px;align-items:center;font:500 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 21s6.5-6.2 6.5-11a6.5 6.5 0 0 0-13 0C5.5 14.8 12 21 12 21Z"></path><circle cx="12" cy="10" r="2.3"></circle></svg><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.place }}</span></div>
+</div>
+</button>
+<div style="padding:12px 14px 14px;display:flex;align-items:center;gap:10px">
+<div style="width:30px;height:30px;flex:none;border-radius:10px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.12) 0 3px,rgba(16,16,20,.04) 3px 7px);display:grid;place-items:center;font:700 12px 'Onest',sans-serif;color:rgba(16,16,20,.45)">{{ a.authorInitial }}</div>
+<div style="min-width:0;flex:1">
+<div style="font:600 12.5px/1.2 'Golos Text',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.authorName }}</div>
+<div style="margin-top:2px;display:flex;align-items:center;gap:5px;font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.5);white-space:nowrap"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.5 14.9c2 .5 3.5 2.1 3.5 4.6"></path></svg>{{ a.countLabel }}</div>
+</div>
+<sc-if value="{{ a.canJoin }}"><button onClick="{{ a.join }}" style="flex:none;height:40px;padding:0 16px;border:0;border-radius:13px;background:oklch(.86 .2 130);color:#101014;font:700 13.5px 'Golos Text',sans-serif;white-space:nowrap" style-hover="background:oklch(.8 .2 130)">Я с вами</button></sc-if>
+<sc-if value="{{ a.going }}"><button onClick="{{ a.leave }}" style="flex:none;height:40px;padding:0 14px;border:1px solid rgba(16,16,20,.14);border-radius:13px;background:#f6f5f1;font:600 13px 'Golos Text',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12.5l5.5 5.5L20 6.5"></path></svg>Ты идёшь</button></sc-if>
+<sc-if value="{{ a.full }}"><span style="flex:none;height:40px;padding:0 14px;display:flex;align-items:center;border-radius:13px;background:rgba(16,16,20,.06);color:rgba(16,16,20,.45);font:600 13px 'Golos Text',sans-serif;white-space:nowrap">Мест нет</span></sc-if>
+<sc-if value="{{ a.owner }}"><span style="flex:none;height:40px;padding:0 14px;display:flex;align-items:center;border-radius:13px;border:1px solid rgba(16,16,20,.14);font:600 13px 'Golos Text',sans-serif;white-space:nowrap">Ты организатор</span></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ actsEmpty }}">
+<div style="margin-top:52px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0 30px">
+<div style="width:72px;height:72px;border-radius:24px;background:#f6f5f1;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="rgba(16,16,20,.35)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><rect x="4" y="6" width="16" height="14" rx="3"></rect><path d="M4 10.5h16M9 4v3.5M15 4v3.5"></path></svg></div>
+<div style="font:700 21px/1.15 'Onest',sans-serif;letter-spacing:-.03em;white-space:nowrap">Пока пусто</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Создай первую активность — её увидят все, кто листает эту вкладку.</div>
+<button onClick="{{ openCreate }}" style="min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#101014;color:#fff;font:600 14px 'Golos Text',sans-serif;white-space:nowrap">Создать активность</button>
+</div>
+</sc-if>
+</div>
+
+<button onClick="{{ openCreate }}" style="position:absolute;right:18px;bottom:18px;z-index:4;height:52px;padding:0 20px 0 16px;border:0;border-radius:17px;background:#101014;color:#fff;font:700 15px 'Golos Text',sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(16,16,20,.28)" style-hover="background:#000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 5.5v13M5.5 12h13"></path></svg>Создать</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProjects }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="flex:none;padding:10px 20px 10px;display:flex;gap:8px;align-items:center;min-width:0">
+<button onClick="{{ openProjFilters }}" style="flex:none;height:40px;padding:0 13px;border:1px solid rgba(16,16,20,.14);border-radius:13px;background:#fff;font:600 13px 'Golos Text',sans-serif;display:flex;align-items:center;gap:7px;white-space:nowrap" style-hover="border-color:#101014"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 7h15M7.5 12h9M10.5 17h3"></path></svg>Фильтры<sc-if value="{{ hasProjFilters }}"><span style="min-width:19px;height:19px;padding:0 5px;border-radius:6px;background:oklch(.86 .2 130);display:grid;place-items:center;font:700 11px 'Golos Text',sans-serif">{{ projFilterCount }}</span></sc-if></button>
+<div style="flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto">
+<sc-for list="{{ projActiveFilters }}" as="f" hint-placeholder-count="1">
+<button onClick="{{ f.clear }}" style="flex:none;height:40px;padding:0 10px 0 12px;border:0;border-radius:13px;background:#f6f5f1;font:600 12.5px 'Golos Text',sans-serif;color:#101014;display:flex;align-items:center;gap:7px;white-space:nowrap" style-hover="background:rgba(16,16,20,.1)">{{ f.label }}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button>
+</sc-for>
+<sc-if value="{{ noProjFilters }}"><span style="flex:none;height:40px;display:flex;align-items:center;font:500 12.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.42);white-space:nowrap">{{ projCountLabel }}</span></sc-if>
+</div>
+</div>
+
+<div style="flex:1;overflow-y:auto;padding:0 20px 84px;min-height:0;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+<div style="flex:none;border:1px solid rgba(16,16,20,.1);border-radius:20px;background:#fff;overflow:hidden" style-hover="border-color:rgba(16,16,20,.26)">
+<button onClick="{{ p.open }}" style="display:block;width:100%;border:0;padding:14px 14px 0;background:transparent;text-align:left;cursor:pointer">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;background:#f6f5f1;font:700 11.5px 'Golos Text',sans-serif;white-space:nowrap"><sc-if value="{{ p.isStartup }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 3.5c3 2.4 4.6 5.7 4.6 9.3L12 20.5l-4.6-7.7c0-3.6 1.6-6.9 4.6-9.3Z"></path><circle cx="12" cy="11" r="1.8"></circle></svg></sc-if>
+<sc-if value="{{ p.isEdu }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M3.5 9.5L12 5.5l8.5 4-8.5 4-8.5-4Z"></path><path d="M7.5 12v4.2c0 1.3 2 2.3 4.5 2.3s4.5-1 4.5-2.3V12"></path></svg></sc-if>
+<sc-if value="{{ p.isHack }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M8.5 4.5L4 12l4.5 7.5M15.5 4.5L20 12l-4.5 7.5"></path><path d="M13.5 8l-3 8"></path></svg></sc-if>
+<sc-if value="{{ p.isPet }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M6 19.5V8.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11"></path><path d="M9.5 6.5V4.5h5v2M9.5 12h5"></path></svg></sc-if>
+<sc-if value="{{ p.isSci }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="2"></circle><path d="M12 4.5c4 3 4 12 0 15M12 4.5c-4 3-4 12 0 15"></path><path d="M4.8 8.2c4.6-1.6 12-1.6 14.4 0M4.8 15.8c2.4 1.6 9.8 1.6 14.4 0"></path></svg></sc-if>
+<sc-if value="{{ p.isPOther }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 4.5v4M12 15.5v4M4.5 12h4M15.5 12h4M7 7l2.4 2.4M14.6 14.6L17 17M17 7l-2.4 2.4M9.4 14.6L7 17"></path></svg></sc-if>{{ p.catLabel }}</span>
+<span style="padding:6px 10px;border-radius:10px;border:1px solid rgba(16,16,20,.14);font:700 11.5px 'Golos Text',sans-serif;white-space:nowrap">{{ p.stage }}</span>
+<sc-if value="{{ p.deadline }}"><span style="display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:#f6f5f1;font:600 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.7);white-space:nowrap"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(16,16,20,.5)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 8v4.4l3 1.9"></path></svg>до {{ p.deadline }}</span></sc-if>
+</div>
+<div style="margin-top:12px;font:700 18px/1.2 'Onest',sans-serif;letter-spacing:-.03em;text-wrap:pretty">{{ p.title }}</div>
+<div style="margin-top:6px;font:400 13.5px/1.45 'Golos Text',sans-serif;color:rgba(16,16,20,.65);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ p.about }}</div>
+<div style="margin-top:11px;display:flex;gap:8px;align-items:flex-start">
+<span style="flex:none;margin-top:4px;font:700 11.5px 'Golos Text',sans-serif;color:#101014">Ищу:</span>
+<span style="display:flex;flex-wrap:wrap;gap:5px">
+<sc-for list="{{ p.rolesTop }}" as="r" hint-placeholder-count="3"><span style="padding:5px 9px;border-radius:9px;background:oklch(.94 .11 130);font:600 12px 'Golos Text',sans-serif;white-space:nowrap">{{ r }}</span></sc-for>
+<sc-if value="{{ p.hasMoreRoles }}"><span style="padding:5px 9px;border-radius:9px;background:rgba(16,16,20,.05);font:600 12px 'Golos Text',sans-serif;color:rgba(16,16,20,.6);white-space:nowrap">{{ p.moreRoles }}</span></sc-if>
+</span>
+</div>
+</button>
+<div style="padding:13px 14px 14px;margin-top:11px;display:flex;align-items:center;gap:10px">
+<div style="width:30px;height:30px;flex:none;border-radius:10px;background:repeating-linear-gradient(135deg,rgba(16,16,20,.12) 0 3px,rgba(16,16,20,.04) 3px 7px);display:grid;place-items:center;font:700 12px 'Onest',sans-serif;color:rgba(16,16,20,.45)">{{ p.authorInitial }}</div>
+<div style="min-width:0;flex:1">
+<div style="font:600 12.5px/1.2 'Golos Text',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.authorLine }}</div>
+<div style="margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;overflow:hidden;font:500 11.5px 'Golos Text',sans-serif;color:rgba(16,16,20,.6)">
+<span style="display:flex;align-items:center;gap:5px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="rgba(16,16,20,.45)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8"></path><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.5 14.9c2 .5 3.5 2.1 3.5 4.6"></path></svg>{{ p.replyLabel }}</span>
+</div>
+</div>
+<sc-if value="{{ p.canApply }}"><button onClick="{{ p.apply }}" style="flex:none;height:40px;padding:0 15px;border:0;border-radius:13px;background:oklch(.86 .2 130);color:#101014;font:700 13px 'Golos Text',sans-serif;white-space:nowrap" style-hover="background:oklch(.8 .2 130)">Откликнуться</button></sc-if>
+<sc-if value="{{ p.applied }}"><button onClick="{{ p.open }}" style="flex:none;height:40px;padding:0 13px;border:1px solid rgba(16,16,20,.14);border-radius:13px;background:#f6f5f1;font:600 12.5px 'Golos Text',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#101014" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4.5 12.5l5.5 5.5L20 6.5"></path></svg>Ты откликнулся</button></sc-if>
+<sc-if value="{{ p.owner }}"><span style="flex:none;height:40px;padding:0 13px;display:flex;align-items:center;border-radius:13px;border:1px solid rgba(16,16,20,.14);font:600 12.5px 'Golos Text',sans-serif;white-space:nowrap">Твой проект</span></sc-if>
+<sc-if value="{{ p.shut }}"><span style="flex:none;height:40px;padding:0 13px;display:flex;align-items:center;border-radius:13px;background:rgba(16,16,20,.06);color:rgba(16,16,20,.45);font:600 12.5px 'Golos Text',sans-serif;white-space:nowrap">Набор закрыт</span></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ projectsEmpty }}">
+<div style="margin-top:44px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0 30px">
+<div style="width:72px;height:72px;border-radius:24px;background:#f6f5f1;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="rgba(16,16,20,.35)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M4 7.5A2 2 0 0 1 6 5.5h3.6l2 2.4H18a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5Z"></path></svg></div>
+<div style="font:700 21px/1.15 'Onest',sans-serif;letter-spacing:-.03em;white-space:nowrap">Проектов нет</div>
+<div style="font:400 13.5px/1.5 'Golos Text',sans-serif;color:rgba(16,16,20,.5)">Под такой фильтр никто не ищет команду. Сними условия или заведи свой проект.</div>
+<button onClick="{{ openProjCreate }}" style="min-height:46px;padding:0 18px;border:0;border-radius:14px;background:#101014;color:#fff;font:600 14px 'Golos Text',sans-serif;white-space:nowrap">Создать проект</button>
+</div>
+</sc-if>
+</div>
+
+<button onClick="{{ openProjCreate }}" style="position:absolute;right:18px;bottom:18px;z-index:4;height:52px;padding:0 20px 0 16px;border:0;border-radius:17px;background:#101014;color:#fff;font:700 15px 'Golos Text',sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px rgba(16,16,20,.28)" style-hover="background:#000"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style="display:block;flex:none"><path d="M12 5.5v13M5.5 12h13"></path></svg>Проект</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRooms }}">
+<div style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="flex:1;overflow-y:auto;padding:14px 20px 92px;min-height:0;display:flex;flex-direction:column;gap:11px">
+
+<sc-if value="{{ roomsLoading }}">
+<sc-for list="{{ roomSkeletons }}" as="s" hint-placeholder-count="3">
+<div style="flex:none;border:1px solid rgba(16,16,20,.08);border-radius:20px;background:#fff;padding:15px 14px;display:flex;flex-direction:column;gap:11px;animation:sk 1.3s ease-in-out infinite">
+<div style="width:98px;height:22px;border-radius:8px;background:rgba(16,16,20,.09)"></div>
+<div style="width:100%;height:17px;border-radius:6px;background:rgba(16,16,20,.1)"></div>
+<div style="width:62%;height:17px;border-radius:6px;background:rgba(16,16,20,.1)"></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:10px;background:rgba(16,16,20,.08)"></div><div style="flex:1;height:13px;border-radius:5px;background:rgba(16,16,20,.07)"></div><div style="width:86px;height:40px;border-radius:13px;background:rgba(16,16,20,.07)"></div></div>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ hasLive }}">
+<div style="flex:none;display:flex;align-items:center;gap:8px">
+<span style="width:7px;height:7px;flex:none;border-radius:50%;background:oklch(.66 .2 145);animation:pls 1.8s ease-out infinite"></span>
+<span style="font:700 14px/1 'Golos Text',sans-serif;color:#101014">{{ liveHeadLabel }}</span>
+</div>
+<sc-for list="{{ roomsLive }}" as="r" hint-placeholder-count="2">
+<div style="flex:none;border-radius:20px;background:#101014;color:#fff;overflow:hidden">
+<button onClick="{{ r.enter }}" style="display:block;width:100%;border:0;padding:15px 15px 0;background:transparent;text-align:left;cursor:pointer;color:inherit">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:9px;background:oklch(.86 .2 130);color:#101014;font:700 11px 'Golos Text',sans-serif;white-space:nowrap"><span style="width:6px;height:6px;border-radius:50%;background:#101014;flex:none"></span>{{ r.minsLabel }}</span>
+<span style="font:600 11.5px 'Golos Text',sans-serif;color:rgba(255,255,255,.66);white-space:nowrap">{{ r.speakerLine }}</span>
+</div>
+<div style="margin-top:13px;font:700 18px/1.22 'Onest',sans-serif;letter-spacing:-.03em;text-wrap:pretty">{{ r.title }}</div>
+<div style="margin-top:8px;font:500 12.5px 'Golos Text',sans-serif;color:rgba(255,255,255,.66)">{{ r.hostLine }}</div>
+</button>
+<div style="padding:14px 15px 15px;display:flex;align-items:center;gap:10px">
+<div style="display:flex;align-items:center;flex:none">
+<sc-for list="{{ r.avatars }}" as="a" hint-placeholder-count="4"><span style="width:26px;height:26px;margin-right:-7px;border-radius:50%;background:#2b2b31;border:1.5px solid #101014;display:grid;place-items:center;font:700 11px 'Onest',sans-serif;color:rgba(255,255,255,.75)">{{ a.initial }}</span></sc-for>
+</div>
+<span style="flex:1;min-width:0;margin-left:11px;font:600 12px 'Golos Text',sans-serif;color:
