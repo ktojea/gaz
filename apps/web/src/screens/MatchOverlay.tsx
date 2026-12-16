@@ -49,8 +49,11 @@ export function MatchOverlay({ store }: { store: Store }) {
         <button onClick={writeMatch} style={{ width: '100%', height: 54, border: 0, borderRadius: 17, background: '#101014', color: '#fff', font: "700 16px 'Golos Text',sans-serif" }}>
           Написать в Telegram
         </button>
+        <div style={{ font: "500 12px/1.4 'Golos Text',sans-serif", color: 'rgba(16,16,20,.65)', margin: '-4px 0 2px' }}>
+          С чего начать: напиши, что зацепило в анкете
+        </div>
         <button onClick={closeMatch} style={{ width: '100%', height: 48, border: 0, borderRadius: 15, background: 'rgba(16,16,20,.1)', font: "600 14px 'Golos Text',sans-serif" }}>
-          Потом
+          Потом — сохранится в «Взаимных»
         </button>
       </div>
     </div>
