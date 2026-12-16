@@ -1,32 +1,41 @@
-# gaz — Telegram Mini App для знакомства студентов
+# gaz — Telegram Mini App для нетворкинга студентов
 
-Монорепозиторий приложения «gaz». Требования и спецификации — по методологии RENAR
-(см. [`tz-studconnect.md`](tz-studconnect.md) и [`studconnect-artifacts/`](studconnect-artifacts/)).
+Знакомства и нетворк студентов внутри Telegram: анкета, лента по вузам и направлениям,
+симпатии, мэтчи с уведомлениями в боте, чат по взаимной симпатии, голосовые комнаты,
+достижения и панель метрик для владельца. Работает в проде: https://gaz.myzgin.tech
+(бот: [@gaz_hse_bot](https://t.me/gaz_hse_bot)).
 
 ## Структура
 
 ```
 gaz/
 ├─ apps/
-│  └─ api/          # NestJS + Prisma (реализует SPEC-API-01)
+│  ├─ api/                     # NestJS + Prisma: REST API, админ-панель, webhook бота
+│  └─ web/                     # React Mini App (Vite, Telegram WebApp SDK)
 ├─ packages/
-│  └─ shared/       # общие zod-схемы/типы DTO (для api и будущего web)
-├─ prisma/          # schema.prisma (SPEC-DATA-01) + seed
-├─ docker/          # api.Dockerfile (multi-stage)
-├─ docker-compose.yml
-├─ tz-studconnect.md
-└─ studconnect-artifacts/   # BR / SR / SPEC / BACKEND-PLAN / INDEX
+│  └─ shared/                  # общие zod-схемы и типы DTO (api + web)
+├─ prisma/                     # schema.prisma + seed (вузы и направления)
+├─ docker/                     # Dockerfile'ы (api, web, livekit)
+├─ docs/                       # презентации проекта
+├─ docker-compose.yml          # локальный стенд: db + api + web
+├─ docker-compose.prod.yml     # прод: db + api + web
+└─ docker-compose.livekit.yml  # LiveKit для голосовых комнат
 ```
 
-Статус кода — **скелет по BACKEND-PLAN, фазы 0–3**: инфраструктура, модель данных,
-аутентификация по `initData` и справочники реализованы; профиль (запись), каталог,
-реакции и модерация — заглушки с TODO, указывающими фазу плана.
+## Что внутри
 
-## Что уже работает
-- Каркас NestJS, единая модель ошибок, zod-валидация, throttler, OpenAPI (`/api/v1/docs`), health-пробы.
-- Prisma-схема всех сущностей SPEC-DATA-01 + seed (НИУ ВШЭ + направление «ИИ в маркетинге и управлении продуктом»).
-- Аутентификация: проверка подписи Telegram `initData` (`src/auth/init-data.ts` + юнит-тесты), `TmaAuthGuard`, `OnboardedGuard`, `GET /api/v1/auth/session`.
-- Справочники: `GET /api/v1/directories/*` (только активные записи).
+- **Аутентификация**: проверка подписи Telegram `initData` (HMAC-SHA256, `Authorization: tma`),
+  guards онбординга, TTL сессии. Юнит-тесты на позитив и подделку подписи.
+- **Онбординг и профиль**: пошаговое заполнение, поиск своего вуза и направления (заявка на
+  добавление, если вуза нет), скрытие профиля.
+- **Каталог**: лента карточек с фильтрами по вузу и направлению, счётчик «открывали профиль».
+- **Симпатии**: реакции LIKE/SKIP, взаимный лайк → мэтч + уведомления обоим в бот,
+  экран «Симпатии», чат по мэтчу.
+- **Голосовые комнаты**: запланированные аудиовстречи на LiveKit (self-host).
+- **Достижения**: кастомные ачивки в профиле.
+- **Админ-панель** (`/api/v1/admin/dashboard`): воронка (открыли → профиль → лайки → мэтчи →
+  чат), аудитория, мониторинг сервера, логи ошибок, дожим-рассылки. Два уровня доступа:
+  полный `ADMIN_TOKEN` и гостевой `ADMIN_VIEWER_TOKEN` «только просмотр агрегатов».
 
 ## Запуск (Docker)
 
@@ -42,7 +51,7 @@ docker compose up --build     # поднимет db + api, применит ми
 pnpm install
 pnpm shared:build
 pnpm db:generate
-pnpm db:migrate               # создаст миграции в чистой БД (нужен запущенный Postgres)
+pnpm db:migrate               # нужен запущенный Postgres
 pnpm db:seed
 pnpm api:dev
 ```
@@ -50,10 +59,5 @@ pnpm api:dev
 ## Тесты
 
 ```bash
-pnpm --filter @gaz/api test   # включает init-data.spec.ts (позитив + негативы SR-01)
+pnpm --filter @gaz/api test   # юнит-тесты сервисов (auth, каталог, реакции, админ-guard и др.)
 ```
-
-## Дальше по плану
-Реализация фаз 4–10 из [`studconnect-artifacts/BACKEND-PLAN.md`](studconnect-artifacts/BACKEND-PLAN.md):
-профиль (запись) → каталог (2 режима + фильтры) → реакции/мэтчи → модерация →
-сквозные механизмы → приёмка (TC) → прод-контейнеризация.

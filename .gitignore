@@ -34,3 +34,12 @@ homeworks/
 
 # материалы для проверяющих (презентации ДЗ в docs/ — исключение из правила выше)
 !docs/ДЗ*.pdf
+
+# внутренние материалы вне публичного продукта (остаются локально)
+pr/
+gaz-leads/
+gaz-leads-artifacts/
+studconnect-artifacts/
+tz-*.md
+ideas.md
+growth/
