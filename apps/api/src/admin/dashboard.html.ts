@@ -144,7 +144,7 @@ export const DASHBOARD_HTML = /* html */ `<!doctype html>
     <div class="brand"><span class="dot"></span>gaz<span class="sub">· админка</span></div>
     <div class="spacer"></div>
     <span class="updated" id="ts"></span>
-    <input id="token" type="password" placeholder="админ-токен" style="width:170px" />
+    <input id="token" type="password" placeholder="токен доступа" style="width:170px" />
     <button class="primary" onclick="save()">Войти</button>
     <button class="ghost iconbtn" onclick="load()" title="Обновить">&#8635;</button>
   </div>

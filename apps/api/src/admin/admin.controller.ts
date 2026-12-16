@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Header, HttpCode, Param, ParseIntPipe, Post, Query, Res, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
-import { AdminGuard } from './admin.guard';
+import { AdminGuard, AdminViewerGuard } from './admin.guard';
 import { MetricsService } from './metrics.service';
 import { AdminActionsService } from './admin-actions.service';
 import { NudgeService } from './nudge.service';
@@ -18,16 +18,16 @@ export class AdminController {
     private readonly uniRequests: UniRequestService,
   ) {}
 
-  /** Ресурсы VPS + статус контейнеров. Защищено админ-токеном. */
+  /** Ресурсы VPS + статус контейнеров. Админ-токен или гостевой (просмотр). */
   @Get('system')
-  @UseGuards(AdminGuard)
+  @UseGuards(AdminViewerGuard)
   systemJson() {
     return this.metrics.system();
   }
 
-  /** Телеметрия реконнектов беседки за 24ч. Защищено админ-токеном. */
+  /** Телеметрия реконнектов беседки за 24ч. Админ-токен или гостевой (просмотр). */
   @Get('voice-telemetry')
-  @UseGuards(AdminGuard)
+  @UseGuards(AdminViewerGuard)
   voiceTelemetryJson() {
     return this.metrics.voiceTelemetry();
   }
@@ -55,9 +55,9 @@ export class AdminController {
     return this.actions.pruneImages();
   }
 
-  /** JSON-метрики. Защищено админ-токеном (x-admin-token). */
+  /** JSON-метрики. Админ-токен или гостевой токен просмотра (x-admin-token). */
   @Get('metrics')
-  @UseGuards(AdminGuard)
+  @UseGuards(AdminViewerGuard)
   metricsJson() {
     return this.metrics.overview();
   }

@@ -23,6 +23,7 @@ services:
       DATABASE_URL: postgres://gaz:gaz@db:5432/gaz
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
       ADMIN_TOKEN: ${ADMIN_TOKEN}
+      ADMIN_VIEWER_TOKEN: ${ADMIN_VIEWER_TOKEN:-}
       ADMIN_CHAT_ID: ${ADMIN_CHAT_ID:-}
       INITDATA_TTL_SECONDS: ${INITDATA_TTL_SECONDS:-86400}
       WEBAPP_URL: ${WEBAPP_URL:-https://gaz.myzgin.tech}

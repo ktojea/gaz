@@ -10,6 +10,9 @@ const EnvSchema = z.object({
   INITDATA_TTL_SECONDS: z.coerce.number().int().positive().default(86_400),
   // Токен админ-панели метрик (x-admin-token). Пустой → панель закрыта для всех.
   ADMIN_TOKEN: z.string().default(''),
+  // Токен только для просмотра (гостевой доступ проверяющего): агрегаты панели
+  // (metrics/system/voice-telemetry, только GET). Пустой → гостевого доступа нет.
+  ADMIN_VIEWER_TOKEN: z.string().default(''),
   // Telegram chat id админа для алертов (обращения о проблемах). Пустой → алерты не шлются.
   ADMIN_CHAT_ID: z.string().default(''),
   // Секрет вебхука Telegram (заголовок X-Telegram-Bot-Api-Secret-Token). Пустой → проверка отключена.
