@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Header, HttpCode, Param, ParseIntPipe, Post, Query, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, Param, ParseIntPipe, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import type { Response } from 'express';
+import { ConfigService } from '@nestjs/config';
+import type { Request, Response } from 'express';
 import { AdminGuard, AdminViewerGuard } from './admin.guard';
 import { MetricsService } from './metrics.service';
 import { AdminActionsService } from './admin-actions.service';
@@ -16,18 +17,27 @@ export class AdminController {
     private readonly actions: AdminActionsService,
     private readonly nudge: NudgeService,
     private readonly uniRequests: UniRequestService,
+    private readonly config: ConfigService,
   ) {}
 
-  /** Ресурсы VPS + статус контейнеров. Админ-токен или гостевой (просмотр). */
-  @Get('system')
+  /** Уровень доступа по предъявленному токену — UI панели прячет лишнее для гостя. */
+  @Get('access')
   @UseGuards(AdminViewerGuard)
+  accessLevel(@Req() req: Request) {
+    const provided = req.header('x-admin-token') ?? '';
+    return { role: provided === this.config.get<string>('ADMIN_TOKEN', '') ? 'admin' : 'viewer' };
+  }
+
+  /** Ресурсы VPS + статус контейнеров. Только админ-токен. */
+  @Get('system')
+  @UseGuards(AdminGuard)
   systemJson() {
     return this.metrics.system();
   }
 
-  /** Телеметрия реконнектов беседки за 24ч. Админ-токен или гостевой (просмотр). */
+  /** Телеметрия реконнектов беседки за 24ч. Только админ-токен. */
   @Get('voice-telemetry')
-  @UseGuards(AdminViewerGuard)
+  @UseGuards(AdminGuard)
   voiceTelemetryJson() {
     return this.metrics.voiceTelemetry();
   }

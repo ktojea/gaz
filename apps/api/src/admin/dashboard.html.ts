@@ -384,13 +384,21 @@ export const DASHBOARD_HTML = /* html */ `<!doctype html>
       if(!r.ok){ throw new Error(r.status===401?'Неверный токен':('Ошибка '+r.status)); }
       const m = await r.json();
       render(m);
-      try { const ru = await fetch('/api/v1/admin/users', { headers: { 'x-admin-token': token } }); if(ru.ok) renderPeople(await ru.json()); } catch(_){}
-      loadLogs(true);
-      loadVisitors(true);
-      loadFeedback();
-      loadUniRequests();
-      loadMonitor();
-      nudgePv();
+      // Роль по токену: гостю («только просмотр») — одна вкладка «Обзор».
+      let role = 'admin';
+      try { const ra = await fetch('/api/v1/admin/access', { headers: { 'x-admin-token': token } }); role = (await ra.json()).role || 'admin'; } catch(_){}
+      const guest = role !== 'admin';
+      document.querySelectorAll('.tab').forEach((b) => { b.hidden = guest && b.getAttribute('data-tab') !== 'overview'; });
+      if (guest) showTab('overview');
+      if (!guest) {
+        try { const ru = await fetch('/api/v1/admin/users', { headers: { 'x-admin-token': token } }); if(ru.ok) renderPeople(await ru.json()); } catch(_){}
+        loadLogs(true);
+        loadVisitors(true);
+        loadFeedback();
+        loadUniRequests();
+        loadMonitor();
+        nudgePv();
+      }
       $('status').hidden = true; $('content').hidden = false; $('tabs').hidden = false;
     } catch(e){ $('content').hidden = true; $('tabs').hidden = true; $('status').hidden = false; $('status').innerHTML = '<span class="err">'+e.message+'</span>'; }
   }
